@@ -1,0 +1,99 @@
+name: Landing
+
+# Builds dist/ (tools/build_dist.sh) and runs the Playwright tests on it for
+# every PR and every change to master; on master, deploys dist/ to Cloudflare
+# Workers static assets (wrangler.jsonc) after a manual approval. Same shape as
+# the browser counter's workflow in nano_pos_flutter.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: landing-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Same version nano-pos-web pins; tests/run.sh is written against it.
+  PLAYWRIGHT_VERSION: 1.62.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IS_RELEASE: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Only the release build gets the real URL: og:image must be absolute
+      # for share previews, and a PR has no URL of its own.
+      - name: Build dist/
+        env:
+          SITE_URL: ${{ env.IS_RELEASE == 'true' && vars.LANDING_URL || '' }}
+        run: tools/build_dist.sh
+
+      # This repo has no package.json: tests/run.sh borrows node_modules from
+      # NANO_POS_WEB, so give it a folder with just Playwright in it.
+      - name: Install Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "@playwright/test@$PLAYWRIGHT_VERSION"
+          npx playwright install --with-deps chromium
+
+      - name: Tests on dist/
+        env:
+          CI: 'true'
+          NANO_POS_WEB: ${{ runner.temp }}/pw
+          SERVE_ROOT: ${{ github.workspace }}/dist
+        run: bash tests/run.sh
+
+      - uses: actions/upload-artifact@v4
+        if: env.IS_RELEASE == 'true'
+        with:
+          name: landing-dist
+          path: dist
+          retention-days: 14
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Required reviewers on this environment are the approval gate; the
+    # Cloudflare credentials live on the environment so nothing before the
+    # approval can read them.
+    environment:
+      name: landing-production
+      url: ${{ vars.LANDING_URL }}
+    concurrency:
+      group: landing-deploy
+      cancel-in-progress: false
+    steps:
+      # wrangler.jsonc names the Worker and points at dist/.
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: landing-dist
+          path: dist
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          wranglerVersion: '4'
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --message "${{ github.sha }}"
