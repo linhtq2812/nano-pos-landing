@@ -33,9 +33,41 @@ bash tests/run.sh
 
 `tests/run.sh` tạo symlink `node_modules` (đã gitignore) trỏ sang `nano-pos-web/node_modules`. Đặt `NANO_POS_WEB` nếu repo web nằm chỗ khác.
 
-## Deploy
+## Deploy: Cloudflare Workers (static assets), tự động qua GitHub Actions
 
-Chép nguyên thư mục (bỏ `tests/`, `tools/`) lên bất kỳ host tĩnh nào: GitHub Pages, Cloudflare Pages, Nginx.
+Cùng khuôn với app quầy trên trình duyệt (`nano_pos_flutter/docs/WEB.md` §5).
+
+- `tools/build_dist.sh` chép **danh sách cho phép** các tệp công khai vào `dist/`: `index.html`, `privacy.html`, `site-config.js`, `favicon.svg`, `apple-touch-icon.png`, `_headers`, `assets/`. `tools/` (có tài khoản demo) và `tests/` không bao giờ lên mạng. Thêm tệp mới ở gốc repo thì phải thêm vào script, nếu không nó không được deploy.
+- Có biến `SITE_URL` thì script đổi `og:image` thành URL tuyệt đối và thêm `og:url` (Zalo/Facebook cần để hiện ảnh xem trước).
+- `_headers`: trang và `site-config.js` luôn kiểm lại (`no-cache`), để số điện thoại hay link store mới hiện ngay; ảnh cache 1 giờ.
+- `wrangler.jsonc`: Worker `nanopos-landing`, thư mục `dist/`, không có script. `/privacy` tự trả về `privacy.html`.
+
+Workflow `.github/workflows/deploy.yml`:
+
+| Sự kiện | Làm gì |
+|---|---|
+| PR vào `master` | dựng `dist/` rồi chạy test Playwright **trên `dist/`** (thiếu tệp nào trong danh sách là test ảnh đỏ). Không deploy, không đọc secret |
+| Push/merge vào `master` | như trên, `dist/` dựng với `SITE_URL` = biến `LANDING_URL`, rồi **chờ duyệt** |
+| Bấm Approve ở environment `landing-production` | `wrangler deploy` đẩy `dist/` lên Worker `nanopos-landing` |
+| `workflow_dispatch` trên `master` | chạy lại như push (vd. deploy lại sau khi sửa biến) |
+
+Thử trên máy: `tools/build_dist.sh && SERVE_ROOT=$PWD/dist bash tests/run.sh`.
+
+### Cài đặt một lần
+
+Dùng chung API token và Account ID với app quầy được (token đó có quyền *Workers Scripts · Edit* trên cả tài khoản). Lần deploy đầu `wrangler deploy` tự tạo Worker `nanopos-landing`.
+
+1. **GitHub (repo nano-pos-landing) → Settings → Environments → New** `landing-production`:
+   - *Required reviewers*: chủ dự án (đây là nút duyệt deploy).
+   - *Deployment branches and tags*: chỉ `master`.
+   - Environment secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+2. **Settings → Secrets and variables → Actions → Variables**: `LANDING_URL` = `https://<domain>` (không có `/` cuối). Chưa có domain thì để trống: trang vẫn deploy, chỉ chưa có ảnh xem trước khi chia sẻ link.
+3. **Sau lần deploy đầu, gắn domain**: *Workers & Pages* → `nanopos-landing` → *Settings* → *Domains & Routes* → *Add* → **Custom domain** → `<domain>` (và `www.<domain>` nếu muốn). Domain phải dùng DNS của Cloudflare. Trước đó trang chạy ở `https://nanopos-landing.<tên>.workers.dev`.
+4. Khi có URL chính thức: điền `LANDING_URL`, và dùng `<LANDING_URL>/privacy.html` cho dart-define `PRIVACY_URL` của Nano Manager.
+
+### Phát hành
+
+Merge PR vào `master` → Actions chạy → **Review deployments → Approve**. Quay lại bản cũ: Worker `nanopos-landing` → *Deployments* → bản trước → *Rollback*.
 
 ## Ảnh giao diện (`assets/shots/`)
 
@@ -49,4 +81,4 @@ Chép nguyên thư mục (bỏ `tests/`, `tools/`) lên bất kỳ host tĩnh n�
 
 Mỗi lúc chạy một bước: các bước đều nặng (dev server, Flutter).
 
-**Trước khi lên sóng:** `og:image` đang là đường dẫn tương đối (`assets/og.png`). Khi có tên miền, đổi thành URL tuyệt đối và thêm `<meta property="og:url">`, nếu không Zalo/Facebook sẽ không hiện ảnh xem trước. Nếu publish thẳng cả repo (GitHub Pages), thư mục `tools/` cũng công khai; tài khoản demo trong đó chỉ dùng cho Supabase local.
+**Ảnh xem trước khi chia sẻ:** trong repo `og:image` là đường dẫn tương đối (`assets/og.png`); bản deploy được đổi thành URL tuyệt đối nhờ biến `LANDING_URL` (xem Deploy). Tài khoản demo trong `tools/` chỉ dùng cho Supabase local và không nằm trong `dist/`.

@@ -1,0 +1,13 @@
+# Cloudflare static-assets response headers for the landing (README "Deploy").
+#
+# File names carry no content hash, so nothing is cached long: pages and
+# site-config.js revalidate every time (a changed phone number or store link
+# must show at once); images may be reused for an hour.
+
+/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=3600

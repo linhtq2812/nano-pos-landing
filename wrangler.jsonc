@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets for the landing page (README "Deploy").
+// Assets only, no Worker script: CI builds dist/ with tools/build_dist.sh and
+// uploads it with `wrangler deploy`.
+{
+  "name": "nanopos-landing",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    // /privacy serves privacy.html; a path that does not exist is a real 404.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
