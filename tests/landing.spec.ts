@@ -105,7 +105,9 @@ test('no forbidden claims', async ({ page }) => {
     const d = (window as any).I18N
     return [document.body.innerText, JSON.stringify(d.vi), JSON.stringify(d.en)].join('\n')
   })
-  expect(texts).not.toMatch(/hoá đơn điện tử|hóa đơn điện tử|e-invoice|google sheets|gemini|kiotviet|trợ lý ai|ai assistant/i)
+  expect(texts).not.toMatch(/hoá đơn điện tử|hóa đơn điện tử|e-invoice|google sheets|kiotviet/i)
+  // The AI assistant is real but runs on the owner's own key: never promise a bundled key or free AI usage.
+  expect(texts).not.toMatch(/key có sẵn|có sẵn key|built-in key|bundled key|AI miễn phí|free AI/i)
   // The counter app cannot add staff on its own (only web/Manager can), so never claim it needs no web.
   expect(texts).not.toMatch(/không cần web|without the web/i)
 })
@@ -174,7 +176,7 @@ test('english page has no vietnamese left', async ({ page }) => {
 test('faq answers where data lives', async ({ page }) => {
   await page.goto('/index.html')
   await expect(page.locator('#faq')).toContainText('Dữ liệu')
-  await expect(page.locator('#faq details')).toHaveCount(7)
+  await expect(page.locator('#faq details')).toHaveCount(8)
 })
 
 test('tabs follow the aria tab pattern', async ({ page }) => {
@@ -256,7 +258,7 @@ test('privacy page names every outside service', async ({ page }) => {
   await page.goto('/privacy.html')
   await expect(page.locator('h1')).toBeVisible()
   const body = page.locator('main')
-  for (const name of ['Supabase', 'VietQR', 'Firebase', 'Gemini', 'SePay', 'Google Fonts']) await expect(body).toContainText(name)
+  for (const name of ['Supabase', 'VietQR', 'Firebase', 'Gemini', 'SePay', 'Cloudflare', 'Google Fonts']) await expect(body).toContainText(name)
   await expect(page.locator('a[href="index.html"]').first()).toBeVisible()
 })
 
@@ -282,4 +284,22 @@ test('privacy page fits 360px', async ({ page }) => {
   await page.goto('/privacy.html')
   const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }))
   expect(sw).toBeLessThanOrEqual(cw)
+})
+
+test('AI section names the providers and links to the policy', async ({ page }) => {
+  await page.goto('/index.html')
+  const ai = page.locator('#ai')
+  for (const name of ['Gemini', 'OpenAI', 'Anthropic']) await expect(ai).toContainText(name)
+  await expect(ai.locator('a[href="privacy.html#ben-ngoai"]')).toHaveCount(1)
+  await page.locator('[data-lang="en"]').first().click()
+  await expect(ai.locator('h2')).toHaveText('Ask your shop in plain words')
+  await expect(ai.locator('a[href="privacy.html#ben-ngoai"]')).toHaveCount(1)
+})
+
+test('privacy page covers the browser counter and the AI thread', async ({ page }) => {
+  await page.goto('/privacy.html')
+  const body = page.locator('main')
+  await expect(body).toContainText('Xoá dữ liệu NanoPOS trên máy này')
+  await expect(body).toContainText('nội dung thông báo')
+  await expect(body).toContainText('tới khi đóng tab')
 })

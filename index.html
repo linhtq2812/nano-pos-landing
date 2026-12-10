@@ -207,7 +207,7 @@ section.soft .tabs { background: var(--surface); }
 .phones figure:nth-child(2n) { margin-top: 48px; }
 .phones figcaption { text-align: center; color: var(--muted); font-size: .9rem; font-weight: 600; margin-top: 14px; }
 .features.three { grid-template-columns: repeat(3, 1fr); }
-.tier-note { display: flex; gap: 10px; align-items: flex-start; margin: 36px 0 0; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--muted); font-size: .92rem; }
+.tier-note { margin: 36px 0 0; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--muted); font-size: .92rem; }
 .tier-note strong { color: var(--text); }
 @media (max-width: 900px) {
   .showcase { grid-template-columns: 1fr; gap: 44px; }
@@ -216,6 +216,30 @@ section.soft .tabs { background: var(--surface); }
   .features.three { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) { .features, .features.three { grid-template-columns: 1fr; } }
+
+/* AI assistant: dark section with an illustrative chat */
+section.night { background: var(--night); color: var(--night-text); }
+section.night h2 { color: #F8FAFC; }
+section.night .lead { color: var(--night-muted); }
+section.night .eyebrow { background: rgba(45,212,191,.12); color: #5EEAD4; }
+section.night .feature .badge { background: rgba(45,212,191,.14); color: #2DD4BF; }
+section.night .feature h3 { color: #F1F5F9; }
+section.night .feature p { color: var(--night-muted); }
+section.night .feature a { color: #5EEAD4; }
+section.night .tier-note { background: rgba(255,255,255,.04); border: 1px solid var(--night-line); color: var(--night-muted); }
+section.night .tier-note strong { color: #F1F5F9; }
+.ai-chat { border-radius: 22px; padding: 22px; background: linear-gradient(170deg, #111B2E, #0B1A22); border: 1px solid rgba(45,212,191,.28); box-shadow: var(--shadow-lg); display: grid; gap: 12px; }
+.ai-chat .ai-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--night-line); font-weight: 700; color: #F1F5F9; }
+.ai-chat .ai-head span { display: flex; align-items: center; gap: 10px; }
+.ai-chat .ai-head .icon { color: #2DD4BF; }
+.ai-chat .ai-head small { font-weight: 600; font-size: .75rem; color: var(--night-muted); }
+.ai-chat .msg { max-width: 86%; padding: 11px 15px; border-radius: 16px; font-size: .93rem; line-height: 1.55; margin: 0; }
+.ai-chat .msg.me { justify-self: end; background: linear-gradient(135deg, #2DD4BF, #14B8A6); color: #042F2E; font-weight: 600; border-bottom-right-radius: 5px; }
+.ai-chat .msg.bot { justify-self: start; background: rgba(255,255,255,.06); color: #E2E8F0; border: 1px solid var(--night-line); border-bottom-left-radius: 5px; }
+.ai-chat .msg.bot b { color: #5EEAD4; }
+.ai-chat .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.ai-chat .chips span { font-size: .8rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(45,212,191,.35); color: #99F6E4; }
+.ai-points { display: grid; gap: 24px; margin-top: 8px; }
 
 /* Steps */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
@@ -318,6 +342,7 @@ section.soft .tabs { background: var(--surface); }
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></symbol>
 </svg>
 
@@ -527,6 +552,33 @@ section.soft .tabs { background: var(--surface); }
     </div>
   </section>
 
+  <!-- AI assistant -->
+  <section id="ai" class="night">
+    <div class="wrap showcase">
+      <div data-reveal>
+        <span class="eyebrow"><svg class="icon" style="width:16px;height:16px"><use href="#i-spark"/></svg><span data-i18n="ai.eyebrow">Trợ lý AI · Nano Admin và Nano Manager</span></span>
+        <h2 data-i18n="ai.title">Hỏi cửa hàng của bạn bằng lời thường</h2>
+        <p class="lead" data-i18n="ai.lead">Gõ câu hỏi như hỏi một người quản lý: tuần này bán thế nào, hàng gì sắp hết, ai nợ quá hạn, có thông báo nào mình bỏ lỡ. Trợ lý đọc số liệu của đúng cửa hàng đang chọn và trả lời ngay.</p>
+        <div class="ai-points">
+          <div class="feature"><span class="badge"><svg class="icon"><use href="#i-chart"/></svg></span><div><h3 data-i18n="ai.f1t">Số liệu do hệ thống tính</h3><p data-i18n="ai.f1d">Doanh thu, lãi lỗ, sổ quỹ, kho, nhập hàng, công nợ, nhật ký và thông báo. Tổng và số đếm lấy từ cơ sở dữ liệu, AI không tự cộng.</p></div></div>
+          <div class="feature"><span class="badge"><svg class="icon"><use href="#i-lock"/></svg></span><div><h3 data-i18n="ai.f2t">Chỉ đọc, không sửa gì</h3><p data-i18n="ai.f2d">Trợ lý không tạo, sửa, xoá hay xác nhận bất cứ thứ gì. Số điện thoại, email, địa chỉ và mã số thuế không bao giờ được gửi cho AI.</p></div></div>
+          <div class="feature"><span class="badge"><svg class="icon"><use href="#i-spark"/></svg></span><div><h3 data-i18n="ai.f3t">Dùng key AI của chính bạn</h3><p data-i18n="ai.f3d">Chọn Gemini, OpenAI hoặc Anthropic. Chủ cửa hàng nhập key một lần trên Nano Admin, Nano Manager dùng chung. NanoPOS không tính thêm phí.</p></div></div>
+        </div>
+      </div>
+      <div class="ai-chat" data-reveal role="img" data-i18n-attr="aria-label:alt.aiChat" aria-label="Minh hoạ một cuộc trò chuyện với trợ lý AI">
+        <div class="ai-head"><span><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="ai.chatTitle">Trợ lý AI</span></span><small data-i18n="ai.chatNote">Minh hoạ</small></div>
+        <p class="msg me" data-i18n="ai.q1">Tuần này bán thế nào so với tuần trước?</p>
+        <p class="msg bot" data-i18n="ai.a1" data-i18n-html>Doanh thu 7 ngày qua <b>18,4 triệu</b>, tăng <b>12%</b> so với 7 ngày trước. Mì gói và nước ngọt bán chạy nhất; sữa hộp giảm 30%.</p>
+        <p class="msg me" data-i18n="ai.q2">Có gì cần chú ý không?</p>
+        <p class="msg bot" data-i18n="ai.a2" data-i18n-html><b>3 mặt hàng</b> sắp hết, <b>1 khách</b> nợ quá hạn 15 ngày, máy quầy 2 chưa đồng bộ từ hôm qua.</p>
+        <div class="chips" aria-hidden="true"><span data-i18n="ai.c1">Doanh thu 7 ngày</span><span data-i18n="ai.c2">Hàng sắp hết</span><span data-i18n="ai.c3">Có gì cần chú ý?</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="tier-note" data-i18n="ai.tier" data-i18n-html>Trợ lý trả lời trong phạm vi dữ liệu mà gói của cửa hàng mở, ví dụ lãi lỗ và sổ quỹ cần gói <strong>Chuyên nghiệp</strong>. Câu hỏi và số liệu cần để trả lời được gửi tới hãng AI bạn chọn: xem <a href="privacy.html#ben-ngoai">Chính sách dữ liệu</a>.</p>
+    </div>
+  </section>
+
   <!-- How to start -->
   <section id="start">
     <div class="wrap">
@@ -617,6 +669,7 @@ section.soft .tabs { background: var(--surface); }
         <details><summary data-i18n="faq.q4">Có nhiều cửa hàng thì tính tiền thế nào?</summary><p data-i18n="faq.a4">Giá gói nhân với số cửa hàng bạn chọn trả phí. Ví dụ 3 cửa hàng gói Chuyên nghiệp là 3 × 249.000đ = 747.000đ mỗi tháng. Cửa hàng không trả phí vẫn bán bình thường bằng app quầy.</p></details>
         <details><summary data-i18n="faq.q5">Hết hạn gói thì có mất dữ liệu không?</summary><p data-i18n="faq.a5">Không. Cửa hàng lùi về gói Miễn phí: app quầy vẫn bán, dữ liệu giữ nguyên, gia hạn là dùng lại đầy đủ.</p></details>
         <details><summary data-i18n="faq.q7">Dữ liệu của cửa hàng được giữ thế nào?</summary><p data-i18n="faq.a7">Đơn hàng lưu ngay trên máy quầy, rồi đồng bộ lên máy chủ NanoPOS khi có mạng. Chỉ những tài khoản bạn cấp quyền mới xem được dữ liệu của cửa hàng, và nhân viên thu ngân không xem được giá vốn hay lãi.</p></details>
+        <details><summary data-i18n="faq.q8">Trợ lý AI có tính thêm phí không?</summary><p data-i18n="faq.a8">NanoPOS không tính thêm. Trợ lý dùng API key của chính chủ cửa hàng (Gemini, OpenAI hoặc Anthropic), nên phí dùng AI do hãng đó tính thẳng cho bạn. Không nhập key thì trợ lý không chạy và không phát sinh chi phí nào.</p></details>
         <details><summary data-i18n="faq.q6">Làm sao để dùng thử Nano Admin và Nano Manager?</summary><p data-i18n="faq.a6">Nhắn Zalo hoặc gọi cho chúng tôi. Chúng tôi tạo cửa hàng và kích hoạt 14 ngày gói Chuyên nghiệp cho bạn.</p></details>
       </div>
     </div>
@@ -799,6 +852,22 @@ window.I18N = {
     'faq.q7': 'How is my shop data kept?',
     'faq.a7': 'Orders are saved on the counter device first, then synced to NanoPOS servers when online. Only accounts you grant access can see your shop data, and cashiers cannot see costs or profit.',
     'aria.nav': 'Main', 'aria.posTabs': 'Counter app', 'aria.legal': 'Legal',
+    'ai.eyebrow': 'AI assistant · Nano Admin and Nano Manager',
+    'ai.title': 'Ask your shop in plain words',
+    'ai.lead': 'Type a question the way you would ask a manager: how did this week go, what is running low, who is overdue, did I miss a notification. The assistant reads the numbers of the shop you have selected and answers right away.',
+    'ai.f1t': 'Numbers computed by the system', 'ai.f1d': 'Revenue, profit and loss, cash book, stock, purchasing, debts, activity log and notifications. Totals and counts come from the database; the AI never adds them up itself.',
+    'ai.f2t': 'Read only, changes nothing', 'ai.f2d': 'The assistant never creates, edits, deletes or confirms anything. Phone numbers, emails, addresses and tax codes are never sent to the AI.',
+    'ai.f3t': 'Uses your own AI key', 'ai.f3d': 'Pick Gemini, OpenAI or Anthropic. The owner enters the key once in Nano Admin and Nano Manager shares it. NanoPOS charges nothing extra.',
+    'ai.chatTitle': 'AI assistant', 'ai.chatNote': 'Illustration',
+    'ai.q1': 'How are sales this week compared with last week?',
+    'ai.a1': 'Revenue over the last 7 days is <b>18.4 million đ</b>, up <b>12%</b> on the 7 days before. Instant noodles and soft drinks sell best; boxed milk is down 30%.',
+    'ai.q2': 'Anything I should look at?',
+    'ai.a2': '<b>3 products</b> are running low, <b>1 customer</b> is 15 days overdue, and counter 2 has not synced since yesterday.',
+    'ai.c1': 'Revenue, 7 days', 'ai.c2': 'Running low', 'ai.c3': 'Anything to look at?',
+    'ai.tier': 'The assistant answers within the data your shop\'s plan opens; profit and loss and the cash book, for example, need the <strong>Professional</strong> plan. Your question and the numbers needed to answer it go to the AI provider you chose: see the <a href="privacy.html#ben-ngoai">privacy policy</a>.',
+    'alt.aiChat': 'Illustration of a conversation with the AI assistant',
+    'faq.q8': 'Does the AI assistant cost extra?',
+    'faq.a8': "NanoPOS charges nothing extra. The assistant uses the shop owner's own API key (Gemini, OpenAI or Anthropic), so AI usage is billed to you directly by that provider. Without a key the assistant does not run and nothing is charged.",
     'faq.q6': 'How do I try Nano Admin and Nano Manager?',
     'faq.a6': 'Message us on Zalo or call. We set up your shop and activate a 14-day Professional trial for you.',
     'contact.title': 'Start selling today',
