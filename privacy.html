@@ -106,7 +106,7 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
 
   <main>
     <h2 id="pham-vi">1. Phạm vi</h2>
-    <p>Chính sách này áp dụng cho app quầy <strong>NanoPOS</strong>, web quản trị <strong>Nano Admin</strong>, app quản lý <strong>Nano Manager</strong> và trang giới thiệu này. Trong chính sách, "bạn" là chủ cửa hàng hoặc người dùng tài khoản; "chúng tôi" là bên vận hành NanoPOS nêu ở mục 2.</p>
+    <p>Chính sách này áp dụng cho app quầy <strong>NanoPOS</strong> (trên điện thoại, máy tính bảng, máy tính và bản chạy trên trình duyệt), web quản trị <strong>Nano Admin</strong>, app quản lý <strong>Nano Manager</strong> và trang giới thiệu này. Trong chính sách, "bạn" là chủ cửa hàng hoặc người dùng tài khoản; "chúng tôi" là bên vận hành NanoPOS nêu ở mục 2.</p>
 
     <h2 id="chiu-trach-nhiem">2. Ai chịu trách nhiệm</h2>
     <p>Bên chịu trách nhiệm về dữ liệu xử lý qua NanoPOS là <strong data-policy="controllerName"></strong>. Mọi câu hỏi và yêu cầu về dữ liệu, gửi tới <a data-policy="policyEmail"></a>.</p>
@@ -116,7 +116,8 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
       <li><strong>Tài khoản:</strong> email, tên hiển thị, số điện thoại (nếu có), vai trò trong cửa hàng. Mật khẩu do hệ thống đăng nhập lưu ở dạng băm, không ai đọc được mật khẩu gốc.</li>
       <li><strong>Thông tin cửa hàng:</strong> tên, địa chỉ, số điện thoại, logo, thông tin chủ thể kinh doanh và mã số thuế, tài khoản ngân hàng nhận tiền.</li>
       <li><strong>Dữ liệu kinh doanh bạn nhập hoặc phát sinh khi bán:</strong> sản phẩm, giá bán, giá vốn, tồn kho, lô và hạn dùng; đơn hàng và thanh toán; phiếu nhập, nhà cung cấp và công nợ; sổ quỹ; ảnh và tệp chứng từ bạn đính kèm.</li>
-      <li><strong>Dữ liệu vận hành:</strong> nhật ký hoạt động (ai làm thao tác gì, lúc nào, từ ứng dụng nào), mã máy quầy, trạng thái đồng bộ. Nếu bạn bật thông báo đẩy trên Nano Manager, chúng tôi lưu mã thiết bị để gửi thông báo.</li>
+      <li><strong>Dữ liệu vận hành:</strong> nhật ký hoạt động (ai làm thao tác gì, lúc nào, từ ứng dụng nào), mã máy quầy, trạng thái đồng bộ, thông báo hệ thống gửi cho cửa hàng (ví dụ hàng sắp hết, nợ quá hạn). Nếu bạn bật thông báo đẩy trên Nano Manager, chúng tôi lưu mã thiết bị để gửi thông báo.</li>
+      <li><strong>Mã PIN đổi ca trên app quầy:</strong> bản thân mã PIN không được lưu và không gửi lên máy chủ; app dùng nó để mã hoá phiên đăng nhập của nhân viên ngay trên máy quầy.</li>
       <li><strong>Trang giới thiệu này:</strong> không dùng cookie theo dõi hay công cụ phân tích hành vi. Trình duyệt chỉ ghi nhớ ngôn ngữ bạn chọn, ngay trên máy bạn.</li>
     </ul>
 
@@ -125,7 +126,7 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
 
     <h2 id="muc-dich">5. Chúng tôi dùng dữ liệu để làm gì</h2>
     <ul>
-      <li>Cung cấp các tính năng bạn dùng: bán hàng, đồng bộ giữa các máy, báo cáo, kho, sổ sách.</li>
+      <li>Cung cấp các tính năng bạn dùng: bán hàng, đồng bộ giữa các máy, báo cáo, kho, sổ sách, và trợ lý AI khi chủ cửa hàng bật (mục 7).</li>
       <li>Giữ an toàn tài khoản: xác thực đăng nhập, phân quyền, ghi nhật ký thao tác.</li>
       <li>Quản lý gói dịch vụ và thu phí thuê bao.</li>
       <li>Hỗ trợ khi bạn yêu cầu và xử lý sự cố.</li>
@@ -133,7 +134,9 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
     <p><strong>Chúng tôi không bán dữ liệu của bạn</strong> và không dùng dữ liệu kinh doanh của bạn để quảng cáo.</p>
 
     <h2 id="luu-tru">6. Dữ liệu được lưu ở đâu</h2>
-    <p>Đơn bán được lưu ngay trên máy quầy để vẫn bán được khi mất mạng, rồi đồng bộ lên máy chủ khi có mạng. Máy chủ chạy nền tảng mã nguồn mở <strong>Supabase</strong> (cơ sở dữ liệu, đăng nhập, lưu tệp), đặt tại <span data-policy="hostingRegion"></span>.</p>
+    <p>App quầy lưu ngay trên máy những dữ liệu cần để bán (sản phẩm, giá, tồn kho, khách hàng, đơn bán) để vẫn bán được khi mất mạng, rồi đồng bộ đơn lên máy chủ khi có mạng. Máy chủ chạy nền tảng mã nguồn mở <strong>Supabase</strong> (cơ sở dữ liệu, đăng nhập, lưu tệp), đặt tại <span data-policy="hostingRegion"></span>.</p>
+    <p><strong>App quầy trên trình duyệt:</strong> dữ liệu nói trên nằm trong bộ nhớ của trình duyệt (IndexedDB) trên máy tính đó, chỉ trang NanoPOS đọc được. Đăng xuất không xoá dữ liệu này, để ca sau mở lại vẫn bán được ngay. Trên máy dùng chung hoặc trước khi trả máy, vào <strong>Cài đặt → Xoá dữ liệu NanoPOS trên máy này</strong>: nút này chỉ chạy khi mọi đơn trên máy đã đồng bộ xong, để không đơn nào bị mất.</p>
+    <p><strong>Trợ lý AI:</strong> máy chủ NanoPOS không lưu câu hỏi và câu trả lời. Cuộc trò chuyện chỉ được giữ trên thiết bị của bạn, trong tab trình duyệt tới khi đóng tab (Nano Admin) hoặc trong app tới khi thoát app (Nano Manager), và bị xoá khi đăng xuất.</p>
 
     <h2 id="ben-ngoai">7. Dịch vụ bên ngoài nhận dữ liệu</h2>
     <p>Một số tính năng cần gửi một phần dữ liệu cho dịch vụ khác. Đây là toàn bộ danh sách:</p>
@@ -143,9 +146,10 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
         <tbody>
           <tr><td>VietQR (api.vietqr.io)</td><td>Khi hiện mã QR chuyển khoản cho một đơn</td><td>Mã ngân hàng, số tài khoản và tên chủ tài khoản nhận tiền, số tiền, nội dung chuyển khoản</td></tr>
           <tr><td>Firebase Cloud Messaging (Google)</td><td>Chỉ khi thông báo đẩy trên Nano Manager được bật</td><td>Mã thiết bị và nội dung thông báo (ví dụ tổng kết cuối ngày)</td></tr>
-          <tr><td>Nhà cung cấp AI do chủ shop chọn: Google (Gemini), OpenAI hoặc Anthropic</td><td>Chỉ khi chủ shop hoặc quản lý chủ động dùng trợ lý AI trên Nano Admin hoặc Nano POS Manager, bằng API key của chính chủ shop</td><td>Câu hỏi bạn gõ, các tin nhắn trước đó trong cuộc trò chuyện, tên cửa hàng, số liệu bán hàng, kho và tên khách, nhân viên, nhà cung cấp khi câu hỏi cần. Không bao giờ gửi các trường số điện thoại, email, địa chỉ, mã số thuế; số điện thoại và email nằm trong ghi chú được che trước khi gửi. Dữ liệu đi qua máy chủ NanoPOS tới nhà cung cấp, xử lý theo điều khoản của họ. NanoPOS không lưu câu hỏi và câu trả lời; key được lưu mã hoá và chủ shop xoá được bất cứ lúc nào trong cài đặt Nano Admin</td></tr>
+          <tr><td>Nhà cung cấp AI do chủ shop chọn: Google (Gemini), OpenAI hoặc Anthropic</td><td>Chỉ khi chủ shop hoặc quản lý chủ động dùng trợ lý AI trên Nano Admin hoặc Nano POS Manager, bằng API key của chính chủ shop</td><td>Câu hỏi bạn gõ, các tin nhắn trước đó trong cuộc trò chuyện, tên cửa hàng và, khi câu hỏi cần, số liệu trong phạm vi gói của cửa hàng: bán hàng, tài chính và sổ quỹ, kho, nhập hàng và công nợ, nhật ký hoạt động, tiêu đề và nội dung thông báo của cửa hàng, cùng tên khách, nhân viên, nhà cung cấp. Không bao giờ gửi các trường số điện thoại, email, địa chỉ, mã số thuế; số điện thoại và email nằm trong ghi chú được che trước khi gửi. Dữ liệu đi qua máy chủ NanoPOS tới nhà cung cấp, xử lý theo điều khoản của họ. Máy chủ NanoPOS không lưu câu hỏi và câu trả lời (mục 6); key được lưu mã hoá và chủ shop xoá được bất cứ lúc nào trong cài đặt Nano Admin</td></tr>
           <tr><td>SePay</td><td>Chỉ khi bạn kết nối tài khoản SePay của chính bạn</td><td>SePay gửi về NanoPOS thông tin giao dịch ngân hàng (số tiền, nội dung, thời gian) để tự xác nhận đơn chuyển khoản</td></tr>
-          <tr><td>Google Fonts</td><td>Khi bạn mở trang giới thiệu này</td><td>Trình duyệt tải phông chữ từ Google, nên Google nhận địa chỉ IP và thông tin trình duyệt của bạn</td></tr>
+          <tr><td>Cloudflare</td><td>Khi bạn mở app quầy trên trình duyệt</td><td>Cloudflare phục vụ các tệp của trang nên nhận địa chỉ IP và thông tin trình duyệt của bạn. Dữ liệu bán hàng không đi qua Cloudflare mà gửi thẳng tới máy chủ NanoPOS</td></tr>
+          <tr><td>Google Fonts</td><td>Khi bạn mở trang giới thiệu này. Trên app quầy chạy trong trình duyệt, có thể xảy ra khi màn hình cần hiện ký tự không có trong phông chữ đi kèm (ví dụ biểu tượng cảm xúc)</td><td>Trình duyệt tải phông chữ từ Google, nên Google nhận địa chỉ IP và thông tin trình duyệt của bạn</td></tr>
         </tbody>
       </table>
     </div>
@@ -174,6 +178,7 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
       <li><strong>Xem và sửa:</strong> trực tiếp trong các ứng dụng.</li>
       <li><strong>Xuất dữ liệu:</strong> các báo cáo trên Nano Admin xuất được ra Excel.</li>
       <li><strong>Xoá tài khoản:</strong> gửi yêu cầu trong Nano Manager (Cài đặt → Xoá tài khoản) hoặc qua email ở mục 2. Chúng tôi xác nhận lại với bạn trước khi xoá.</li>
+      <li><strong>Xoá dữ liệu trên một máy:</strong> app quầy trên trình duyệt có nút xoá toàn bộ dữ liệu NanoPOS trên máy đó (mục 6). Dữ liệu đã đồng bộ vẫn còn trên máy chủ.</li>
       <li><strong>Rút lại đồng ý</strong> cho các tính năng tuỳ chọn: tắt thông báo đẩy, xoá API key của trợ lý AI, ngắt kết nối SePay bất cứ lúc nào.</li>
       <li><strong>Khiếu nại:</strong> gửi email ở mục 2; bạn cũng có quyền khiếu nại tới cơ quan có thẩm quyền về bảo vệ dữ liệu cá nhân.</li>
     </ul>
