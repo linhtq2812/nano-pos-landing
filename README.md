@@ -18,6 +18,10 @@ Mọi số điện thoại, Zalo, email, link store, link điều khoản nằm 
 
 `privacy.html` là trang chính sách dữ liệu. Bốn ô `controllerName`, `policyEmail`, `hostingRegion`, `policyEffectiveDate` trong `site-config.js` còn trống thì trang hiện băng "Bản nháp". Điền đủ **và nhờ người có chuyên môn pháp lý rà soát** trước khi công bố. Danh sách dịch vụ bên ngoài ở mục 7 phải sửa cùng lúc khi ứng dụng thêm hoặc bỏ một dịch vụ. Khi trang lên sóng, dùng URL của nó cho dart-define `PRIVACY_URL` của Nano Manager.
 
+## Trang Hướng dẫn (`guide.html`)
+
+Hướng dẫn các luồng cơ bản (bắt đầu, bán ở quầy, sản phẩm và kho, cuối ngày), chỉ tiếng Việt như `privacy.html`. Tên nút/màn trích nguyên văn từ app (2026-12-21): **đổi chữ trên app thì sửa trang này cùng lúc**. Nút "Mở app quầy trên trình duyệt" và "Mở Nano Admin" lấy link từ `posWebUrl`, `webAppUrl` trong `site-config.js`, trống thì ẩn. Ảnh dùng lại `assets/shots/`.
+
 ## Chữ hai ngôn ngữ
 
 Phần tử có `data-i18n="khoá"` lấy chữ từ `window.I18N.vi` / `window.I18N.en`. Thêm khoá thì thêm ở **cả hai** từ điển (test `i18n parity` canh).
@@ -37,7 +41,7 @@ bash tests/run.sh
 
 Cùng khuôn với app quầy trên trình duyệt (`nano_pos_flutter/docs/WEB.md` §5).
 
-- `tools/build_dist.sh` chép **danh sách cho phép** các tệp công khai vào `dist/`: `index.html`, `privacy.html`, `site-config.js`, `favicon.svg`, `apple-touch-icon.png`, `_headers`, `assets/`. `tools/` (có tài khoản demo) và `tests/` không bao giờ lên mạng. Thêm tệp mới ở gốc repo thì phải thêm vào script, nếu không nó không được deploy.
+- `tools/build_dist.sh` chép **danh sách cho phép** các tệp công khai vào `dist/`: `index.html`, `privacy.html`, `guide.html`, `site-config.js`, `favicon.svg`, `apple-touch-icon.png`, `_headers`, `assets/`. `tools/` (có tài khoản demo) và `tests/` không bao giờ lên mạng. Thêm tệp mới ở gốc repo thì phải thêm vào script, nếu không nó không được deploy.
 - Có biến `SITE_URL` thì script đổi `og:image` thành URL tuyệt đối và thêm `og:url` (Zalo/Facebook cần để hiện ảnh xem trước).
 - `_headers`: trang và `site-config.js` luôn kiểm lại (`no-cache`), để số điện thoại hay link store mới hiện ngay; ảnh cache 1 giờ.
 - `wrangler.jsonc`: Worker `nanopos-landing`, thư mục `dist/`, không có script. `/privacy` tự trả về `privacy.html`.

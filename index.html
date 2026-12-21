@@ -45,7 +45,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
-@media (max-width: 960px) { html { scroll-padding-top: 116px; } }
+@media (max-width: 1040px) { html { scroll-padding-top: 116px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 'Be Vietnam Pro', system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
@@ -97,7 +97,7 @@ section.soft { background: var(--bg-soft); }
 .lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .header-cta { min-height: 42px; padding: 0 18px; font-size: .9rem; box-shadow: none; }
 .mobile-nav { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav { display: none; } .lang { margin-left: auto; }
   .mobile-nav { display: flex; gap: 6px; overflow-x: auto; padding: 0 var(--gutter) 10px; scrollbar-width: none; }
   .mobile-nav::-webkit-scrollbar { display: none; }
@@ -249,7 +249,7 @@ section.night .tier-note strong { color: #F1F5F9; }
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
 
 /* Pricing */
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 32px 30px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
 .plan h3 { margin: 0; font-size: 1.2rem; }
 .plan .desc { color: var(--muted); font-size: .93rem; margin: 0; min-height: 3em; }
@@ -260,7 +260,7 @@ section.night .tier-note strong { color: #F1F5F9; }
 .plan li { display: flex; gap: 10px; }
 .plan li .icon { color: var(--accent); width: 18px; height: 18px; margin-top: 3px; }
 .plan li.staff { font-weight: 700; }
-.plan .btn { margin-top: auto; }
+.plan .btn { margin-top: auto; white-space: normal; text-align: center; }
 .plan.featured { background: linear-gradient(170deg, #0F172A, #0B2A2A); color: #E2E8F0; border: 1px solid rgba(45,212,191,.45); box-shadow: 0 30px 60px -24px rgba(15,118,110,.55); transform: translateY(-10px); }
 .plan.featured .desc, .plan.featured .price span { color: #A5B4C8; }
 .plan.featured li .icon { color: #2DD4BF; }
@@ -303,7 +303,7 @@ section.night .tier-note strong { color: #F1F5F9; }
 .site-footer .foot-apps { display: flex; gap: 8px; }
 .site-footer .foot-apps img { width: 26px; height: 26px; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
-.site-footer nav a { text-decoration: none; }
+.site-footer nav a, .site-footer .foot-guide { text-decoration: none; }
 .site-footer nav a:hover { color: var(--text); }
 [hidden] { display: none !important; }
 @media (max-width: 600px) { section { padding: 72px 0; } .btn-row .btn { flex: 1 1 auto; } }
@@ -354,6 +354,7 @@ section.night .tier-note strong { color: #F1F5F9; }
       <a href="#pos" data-i18n="nav.features">Tính năng</a>
       <a href="#pricing" data-i18n="nav.pricing">Bảng giá</a>
       <a href="#faq" data-i18n="nav.faq">Hỏi đáp</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
       <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -367,6 +368,7 @@ section.night .tier-note strong { color: #F1F5F9; }
     <a href="#pos" data-i18n="nav.features">Tính năng</a>
     <a href="#pricing" data-i18n="nav.pricing">Bảng giá</a>
     <a href="#faq" data-i18n="nav.faq">Hỏi đáp</a>
+    <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
     <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
   </nav>
 </header>
@@ -378,7 +380,7 @@ section.night .tier-note strong { color: #F1F5F9; }
       <div class="hero-inner">
         <span class="pill"><b data-i18n="hero.pillTag">Miễn phí</b><span data-i18n="hero.eyebrow">Phần mềm bán hàng cho cửa hàng nhỏ</span></span>
         <h1 data-i18n="hero.title" data-i18n-html>Bán hàng <span class="grad">miễn phí</span>.<br>Quản lý từ xa khi cửa hàng lớn lên.</h1>
-        <p class="lead" data-i18n="hero.lead">App quầy NanoPOS dùng miễn phí, không giới hạn máy, vẫn bán khi mất mạng và thu tiền bằng VietQR. Khi cần quản lý kho, sổ sách, nhiều cửa hàng, thêm Nano Admin trên máy tính và Nano Manager trên điện thoại.</p>
+        <p class="lead" data-i18n="hero.lead">App quầy NanoPOS dùng miễn phí trên điện thoại, máy tính bảng hoặc trình duyệt máy tính, không giới hạn máy, vẫn bán khi mất mạng và thu tiền bằng VietQR. Khi cần quản lý kho, sổ sách, nhiều cửa hàng, thêm Nano Admin trên máy tính và Nano Manager trên điện thoại.</p>
         <div class="btn-row">
           <a class="btn btn-glow" href="#contact"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="hero.cta">Tải app quầy miễn phí</span></a>
           <a class="btn btn-outline-light" href="#contact" data-i18n="hero.cta2">Liên hệ dùng thử</a>
@@ -422,7 +424,7 @@ section.night .tier-note strong { color: #F1F5F9; }
       <div class="apps">
         <article class="app-card" data-app="pos" data-reveal>
           <header><img src="assets/brand/pos.svg" alt="" width="58" height="58"><div><h3>NanoPOS</h3><span class="tag" data-i18n="apps.pos.tag">Miễn phí</span></div></header>
-          <p class="for" data-i18n="apps.pos.for">App quầy cho thu ngân, trên điện thoại hoặc máy tính bảng.</p>
+          <p class="for" data-i18n="apps.pos.for">App quầy cho thu ngân, trên điện thoại, máy tính bảng hoặc trình duyệt máy tính.</p>
           <ul>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="apps.pos.b1">Bán nhiều đơn cùng lúc, quét mã vạch</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="apps.pos.b2">Thu tiền mặt, chuyển khoản VietQR, ghi nợ</span></li>
@@ -460,7 +462,7 @@ section.night .tier-note strong { color: #F1F5F9; }
       <div data-reveal>
         <span class="eyebrow"><img src="assets/brand/pos.svg" alt="" width="18" height="18"><span data-i18n="pos.eyebrow">App quầy NanoPOS · Miễn phí</span></span>
         <h2 data-i18n="pos.title">Bán nhanh ở quầy, kể cả khi rớt mạng</h2>
-        <p class="lead" data-i18n="pos.lead">Đủ mọi thứ một quầy thu ngân cần, không trả đồng nào.</p>
+        <p class="lead" data-i18n="pos.lead">Đủ mọi thứ một quầy thu ngân cần, không trả đồng nào. Cài trên điện thoại, máy tính bảng, hoặc mở ngay bằng trình duyệt Chrome, Edge trên máy tính ở quầy.</p>
         <div class="features">
           <div class="feature"><span class="badge"><svg class="icon"><use href="#i-tabs"/></svg></span><div><h3 data-i18n="pos.f1t">Nhiều đơn cùng lúc</h3><p data-i18n="pos.f1d">Mở nhiều tab đơn để phục vụ nhiều khách một lúc.</p></div></div>
           <div class="feature"><span class="badge"><svg class="icon"><use href="#i-scan"/></svg></span><div><h3 data-i18n="pos.f2t">Quét mã vạch</h3><p data-i18n="pos.f2d">Quét bằng camera hoặc súng quét, nhận cả mã thùng theo đơn vị tính.</p></div></div>
@@ -522,7 +524,7 @@ section.night .tier-note strong { color: #F1F5F9; }
         <div class="feature"><span class="badge"><svg class="icon"><use href="#i-users"/></svg></span><div><h3 data-i18n="admin.f8t">Nhân viên và nhật ký</h3><p data-i18n="admin.f8d">Phân vai chủ, quản lý, thu ngân. Ai làm gì đều có nhật ký.</p></div></div>
         <div class="feature"><span class="badge"><svg class="icon"><use href="#i-store"/></svg></span><div><h3 data-i18n="admin.f9t">Nhiều cửa hàng</h3><p data-i18n="admin.f9d">Chuyển giữa các cửa hàng, xem gộp số liệu tất cả cửa hàng.</p></div></div>
       </div>
-      <p class="tier-note" data-i18n="admin.tier" data-i18n-html>Lãi lỗ, sổ quỹ, đối soát, thuế, nhập hàng, lô và hạn dùng, giá trị tồn và xem gộp nhiều cửa hàng thuộc gói <strong>Chuyên nghiệp</strong>.</p>
+      <p class="tier-note" data-i18n="admin.tier" data-i18n-html>Lãi lỗ, đối soát và chốt quỹ, lô và hạn dùng, giá trị tồn, tồn chậm, điều chuyển, đổi giá hàng loạt và xem gộp nhiều cửa hàng thuộc gói <strong>Chuyên nghiệp</strong>; các phần còn lại có từ gói Cơ bản.</p>
     </div>
   </section>
 
@@ -548,7 +550,7 @@ section.night .tier-note strong { color: #F1F5F9; }
         <div class="feature"><span class="badge"><svg class="icon"><use href="#i-store"/></svg></span><div><h3 data-i18n="manager.f5t">Tất cả cửa hàng</h3><p data-i18n="manager.f5d">Đổi cửa hàng trong một chạm, hoặc xem gộp số liệu của cả chuỗi.</p></div></div>
         <div class="feature"><span class="badge"><svg class="icon"><use href="#i-lock"/></svg></span><div><h3 data-i18n="manager.f6t">An toàn</h3><p data-i18n="manager.f6d">Khoá app bằng vân tay, hỏi xác thực lại trước thao tác nhạy cảm.</p></div></div>
       </div>
-      <p class="tier-note" data-i18n="manager.tier" data-i18n-html>Nhập hàng, sổ quỹ, công nợ và xem gộp tất cả cửa hàng thuộc gói <strong>Chuyên nghiệp</strong>; các phần còn lại có từ gói Cơ bản.</p>
+      <p class="tier-note" data-i18n="manager.tier" data-i18n-html>Lãi lỗ, lô và hạn dùng, giá trị tồn, gửi hàng điều chuyển, gợi ý nhập hàng và xem gộp tất cả cửa hàng thuộc gói <strong>Chuyên nghiệp</strong>; các phần còn lại có từ gói Cơ bản.</p>
     </div>
   </section>
 
@@ -575,7 +577,7 @@ section.night .tier-note strong { color: #F1F5F9; }
       </div>
     </div>
     <div class="wrap">
-      <p class="tier-note" data-i18n="ai.tier" data-i18n-html>Trợ lý trả lời trong phạm vi dữ liệu mà gói của cửa hàng mở, ví dụ lãi lỗ và sổ quỹ cần gói <strong>Chuyên nghiệp</strong>. Câu hỏi và số liệu cần để trả lời được gửi tới hãng AI bạn chọn: xem <a href="privacy.html#ben-ngoai">Chính sách dữ liệu</a>.</p>
+      <p class="tier-note" data-i18n="ai.tier" data-i18n-html>Trợ lý trả lời trong phạm vi dữ liệu mà gói của cửa hàng mở, ví dụ lãi lỗ và công nợ nhà cung cấp cần gói <strong>Chuyên nghiệp</strong>. Câu hỏi và số liệu cần để trả lời được gửi tới hãng AI bạn chọn: xem <a href="privacy.html#ben-ngoai">Chính sách dữ liệu</a>.</p>
     </div>
   </section>
 
@@ -587,7 +589,7 @@ section.night .tier-note strong { color: #F1F5F9; }
         <h2 data-i18n="steps.title">Bán được ngay trong 3 bước</h2>
       </div>
       <ol class="steps" style="list-style:none;margin:0;padding:0">
-        <li class="step" data-reveal><span class="num">1</span><h3 data-i18n="steps.s1t">Tải app quầy</h3><p data-i18n="steps.s1d">Cài NanoPOS trên điện thoại hoặc máy tính bảng, đăng nhập tài khoản cửa hàng.</p></li>
+        <li class="step" data-reveal><span class="num">1</span><h3 data-i18n="steps.s1t">Mở app quầy</h3><p data-i18n="steps.s1d">Cài NanoPOS trên điện thoại, máy tính bảng hoặc mở bằng trình duyệt máy tính, đăng nhập tài khoản cửa hàng.</p></li>
         <li class="step" data-reveal><span class="num">2</span><h3 data-i18n="steps.s2t">Thêm hàng và bán</h3><p data-i18n="steps.s2d">Nhập sản phẩm, quét mã vạch, khai tài khoản nhận tiền để khách quét VietQR.</p></li>
         <li class="step" data-reveal><span class="num">3</span><h3 data-i18n="steps.s3t">Nâng cấp khi cần</h3><p data-i18n="steps.s3d">Cửa hàng lớn lên thì bật Nano Admin và Nano Manager, dữ liệu cũ vẫn nguyên.</p></li>
       </ol>
@@ -611,7 +613,7 @@ section.night .tier-note strong { color: #F1F5F9; }
             <li class="staff" data-staff><svg class="icon"><use href="#i-users"/></svg><span data-i18n="pricing.free.staff">2 nhân viên mỗi cửa hàng</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.free.f1">App quầy đủ tính năng</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.free.f2">Không giới hạn máy quầy và số cửa hàng</span></li>
-            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.free.f3">Web: cài đặt cửa hàng, tài khoản ngân hàng, nhân viên</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.free.f3">Web: quản lý nhân viên và gói dịch vụ</span></li>
           </ul>
           <a class="btn btn-ghost" href="#contact" data-i18n="pricing.free.cta">Tải app quầy</a>
         </div>
@@ -627,21 +629,23 @@ section.night .tier-note strong { color: #F1F5F9; }
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.basic.f4">Đơn hàng, giao hàng, trả hàng</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.basic.f5">Tồn kho, sổ kho, kiểm kho</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.basic.f6">Báo cáo doanh thu, cuối ngày, nhật ký</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.basic.f7">Nhập hàng, nhà cung cấp, công nợ phải trả</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.basic.f8">Sổ quỹ, thuế hộ kinh doanh, sổ S1a</span></li>
           </ul>
           <a class="btn btn-ghost" href="#contact" data-i18n="pricing.contact">Liên hệ đăng ký</a>
         </div>
         <div class="plan featured" data-reveal>
           <span class="ribbon" data-i18n="pricing.pro.ribbon">Đầy đủ nhất</span>
           <h3 data-i18n="pricing.pro.name">Chuyên nghiệp</h3>
-          <p class="desc" data-i18n="pricing.pro.desc">Đủ sổ sách tài chính, nhập hàng, nhiều cửa hàng.</p>
+          <p class="desc" data-i18n="pricing.pro.desc">Tài chính chuyên sâu, kho nâng cao, nhiều cửa hàng.</p>
           <div class="price"><strong data-i18n="pricing.pro.price">249.000đ</strong><span data-i18n="pricing.unit">/ cửa hàng / tháng</span></div>
           <ul>
             <li class="staff" data-staff><svg class="icon"><use href="#i-users"/></svg><span data-i18n="pricing.pro.staff">15 nhân viên mỗi cửa hàng</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f1">Mọi thứ của gói Cơ bản</span></li>
-            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f2">Lãi lỗ, chi phí, sổ quỹ, đối soát</span></li>
-            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f3">Thuế hộ kinh doanh, sổ S1a</span></li>
-            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f4">Nhập hàng, nhà cung cấp, công nợ phải trả</span></li>
-            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f5">Lô và hạn dùng, giá trị tồn, tồn chậm</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f2">Lãi lỗ, lãi theo mặt hàng và nhân viên</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f3">Đối soát chuyển khoản, chốt quỹ</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f4">Đổi giá hàng loạt, nhập giá vốn hàng loạt, gợi ý nhập hàng</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f5">Lô và hạn dùng, giá trị tồn, tồn chậm, điều chuyển</span></li>
             <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pricing.pro.f6">Xem gộp tất cả cửa hàng</span></li>
           </ul>
           <a class="btn btn-glow" href="#contact" data-i18n="pricing.pro.cta">Liên hệ dùng thử 14 ngày</a>
@@ -670,6 +674,7 @@ section.night .tier-note strong { color: #F1F5F9; }
         <details><summary data-i18n="faq.q5">Hết hạn gói thì có mất dữ liệu không?</summary><p data-i18n="faq.a5">Không. Cửa hàng lùi về gói Miễn phí: app quầy vẫn bán, dữ liệu giữ nguyên, gia hạn là dùng lại đầy đủ.</p></details>
         <details><summary data-i18n="faq.q7">Dữ liệu của cửa hàng được giữ thế nào?</summary><p data-i18n="faq.a7">Đơn hàng lưu ngay trên máy quầy, rồi đồng bộ lên máy chủ NanoPOS khi có mạng. Chỉ những tài khoản bạn cấp quyền mới xem được dữ liệu của cửa hàng, và nhân viên thu ngân không xem được giá vốn hay lãi.</p></details>
         <details><summary data-i18n="faq.q8">Trợ lý AI có tính thêm phí không?</summary><p data-i18n="faq.a8">NanoPOS không tính thêm. Trợ lý dùng API key của chính chủ cửa hàng (Gemini, OpenAI hoặc Anthropic), nên phí dùng AI do hãng đó tính thẳng cho bạn. Không nhập key thì trợ lý không chạy và không phát sinh chi phí nào.</p></details>
+        <details><summary data-i18n="faq.q9">Dùng app quầy trên máy tính được không?</summary><p data-i18n="faq.a9">Được. Mở app quầy bằng Chrome hoặc Edge trên máy tính ở quầy, đăng nhập như trên điện thoại. Lúc mở trang cần có mạng; đang bán mà rớt mạng thì vẫn bán tiếp, đơn tự đồng bộ khi có mạng lại. Hoá đơn in qua hộp thoại in của trình duyệt, máy quét mã vạch USB dùng được ngay.</p></details>
         <details><summary data-i18n="faq.q6">Làm sao để dùng thử Nano Admin và Nano Manager?</summary><p data-i18n="faq.a6">Nhắn Zalo hoặc gọi cho chúng tôi. Chúng tôi tạo cửa hàng và kích hoạt 14 ngày gói Chuyên nghiệp cho bạn.</p></details>
       </div>
     </div>
@@ -685,10 +690,11 @@ section.night .tier-note strong { color: #F1F5F9; }
         </div>
         <div>
           <div class="group">
-            <div class="group-label" data-i18n="contact.download">Tải app quầy</div>
+            <div class="group-label" data-i18n="contact.download">Tải hoặc mở app quầy</div>
             <div class="btn-row" id="download">
               <a class="btn btn-primary" data-store="android" data-i18n="store.android">Tải trên Google Play</a>
               <a class="btn btn-primary" data-store="ios" data-i18n="store.ios">Tải trên App Store</a>
+              <a class="btn btn-primary" data-store="web" data-i18n="store.web" rel="noopener">Mở trên trình duyệt</a>
             </div>
           </div>
           <div class="group">
@@ -710,7 +716,7 @@ section.night .tier-note strong { color: #F1F5F9; }
   <div class="wrap">
     <div class="foot-brand">
       <img src="assets/brand/pos.svg" alt="" width="30" height="30">
-      <span><b>NanoPOS</b> · © <span id="year">2026</span></span>
+      <span><b>NanoPOS</b> · © <span id="year">2026</span> · <a class="foot-guide" href="guide.html" data-i18n="footer.guide">Hướng dẫn sử dụng</a></span>
     </div>
     <div class="foot-apps" aria-hidden="true"><img src="assets/brand/pos.svg" alt="" width="26" height="26"><img src="assets/brand/manager.svg" alt="" width="26" height="26"><img src="assets/brand/admin.svg" alt="" width="26" height="26"></div>
     <nav aria-label="Pháp lý" data-i18n-attr="aria-label:aria.legal">
@@ -726,13 +732,13 @@ section.night .tier-note strong { color: #F1F5F9; }
 // (plus the keys below that never appear as element text). English is written out here.
 window.I18N = {
   vi: {
-    'store.soon': 'Sắp có trên', 'store.name.android': 'Google Play', 'store.name.ios': 'App Store'
+    'store.soon': 'Sắp có trên', 'store.name.android': 'Google Play', 'store.name.ios': 'App Store', 'store.name.web': 'trình duyệt'
   },
   en: {
     'meta.title': 'NanoPOS: free point-of-sale app, manage your shop from anywhere',
     'meta.desc': 'The NanoPOS counter app is free, keeps selling offline and takes VietQR payments. Add Nano Admin and Nano Manager for inventory, finance and multiple shops.',
     'store.soon': 'Coming soon to',
-    'nav.apps': 'Apps', 'nav.features': 'Features', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
+    'nav.apps': 'Apps', 'nav.features': 'Features', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.guide': 'Guide', 'nav.contact': 'Contact',
     'nav.cta': 'Get the free app',
     'hero.eyebrow': 'Point of sale for small shops',
     'hero.title': 'Sell <span class="grad">for free</span>.<br>Manage from anywhere as you grow.',
@@ -740,11 +746,11 @@ window.I18N = {
     'stats.free': 'Counter app, forever', 'stats.unlimited': 'Unlimited counter devices and shops',
     'stats.appsV': 'apps', 'stats.apps': 'One set of data', 'stats.trialV': '14 days', 'stats.trial': 'Professional plan trial',
     'steps.eyebrow': 'Get started', 'steps.title': 'Selling in 3 steps',
-    'steps.s1t': 'Get the counter app', 'steps.s1d': 'Install NanoPOS on a phone or tablet and sign in to your shop account.',
+    'steps.s1t': 'Open the counter app', 'steps.s1d': 'Install NanoPOS on a phone or tablet, or open it in a computer browser, and sign in to your shop account.',
     'steps.s2t': 'Add products and sell', 'steps.s2d': 'Add products, scan barcodes, set a receiving account so customers can pay by VietQR.',
     'steps.s3t': 'Upgrade when you need to', 'steps.s3d': 'As the shop grows, turn on Nano Admin and Nano Manager; your existing data stays.',
     'faq.lead': "Can't find your answer? Message us in the contact section below.",
-    'hero.lead': 'The NanoPOS counter app is free, runs on as many devices as you like, keeps selling when the internet drops and takes VietQR bank transfers. When you need inventory, books and multiple shops, add Nano Admin on your computer and Nano Manager on your phone.',
+    'hero.lead': 'The NanoPOS counter app is free on a phone, a tablet or a computer browser, runs on as many devices as you like, keeps selling when the internet drops and takes VietQR bank transfers. When you need inventory, books and multiple shops, add Nano Admin on your computer and Nano Manager on your phone.',
     'hero.cta': 'Get the free counter app', 'hero.cta2': 'Ask for a trial',
     'hero.c1': 'Free forever', 'hero.c2': 'Sells offline', 'hero.c3': 'Unlimited counter devices',
     'alt.heroAdmin': 'Nano Admin dashboard', 'alt.heroPos': 'NanoPOS counter app sale screen',
@@ -752,7 +758,7 @@ window.I18N = {
     'apps.title': 'Three apps, one set of data',
     'apps.lead': 'Start with the free counter app. When you need more, add the admin web and the manager app: they all share the same data, nothing to re-enter.',
     'apps.pos.tag': 'Free', 'apps.paid': 'Paid plan', 'apps.more': 'See details →',
-    'apps.pos.for': 'Counter app for cashiers, on a phone or tablet.',
+    'apps.pos.for': 'Counter app for cashiers, on a phone, a tablet or a computer browser.',
     'apps.pos.b1': 'Several orders at once, barcode scanning',
     'apps.pos.b2': 'Cash, VietQR transfer, or on credit',
     'apps.pos.b3': 'Keeps selling offline',
@@ -766,7 +772,7 @@ window.I18N = {
     'apps.admin.b3': 'Staff, roles, activity log',
     'pos.eyebrow': 'NanoPOS counter app · Free',
     'pos.title': 'Fast checkout, even when the internet drops',
-    'pos.lead': 'Everything a checkout counter needs, at no cost.',
+    'pos.lead': 'Everything a checkout counter needs, at no cost. Install it on a phone or tablet, or open it in Chrome or Edge on the computer at your counter.',
     'pos.f1t': 'Several orders at once', 'pos.f1d': 'Open several order tabs to serve several customers.',
     'pos.f2t': 'Barcode scanning', 'pos.f2d': 'Scan with the camera or a scanner gun, including case barcodes per unit.',
     'pos.f3t': 'VietQR with the amount filled in', 'pos.f3d': 'Customers scan with their banking app; money goes straight to your account.',
@@ -808,14 +814,14 @@ window.I18N = {
     'pricing.lead': 'Prices are per shop, per month. You choose which shops are on a paid plan.',
     'pricing.unit': '/ shop / month',
     'pricing.free.price': '0đ', 'pricing.basic.price': '149,000đ', 'pricing.pro.price': '249,000đ',
-    'manager.tier': 'Receiving, cash book, debts and the all-shops view are on the <strong>Professional</strong> plan; the rest starts at Basic.',
-    'admin.tier': 'Profit and loss, cash book, reconciliation, tax, purchasing, batches and expiry, stock value and the all-shops view are on the <strong>Professional</strong> plan.',
-    'store.name.android': 'Google Play', 'store.name.ios': 'the App Store',
+    'manager.tier': 'Profit and loss, batches and expiry, stock value, sending stock transfers, reorder suggestions and the all-shops view are on the <strong>Professional</strong> plan; the rest starts at Basic.',
+    'admin.tier': 'Profit and loss, reconciliation and cash closing, batches and expiry, stock value, slow movers, stock transfers, bulk price changes and the all-shops view are on the <strong>Professional</strong> plan; the rest starts at Basic.',
+    'store.name.android': 'Google Play', 'store.name.ios': 'the App Store', 'store.name.web': 'the browser',
     'pricing.free.name': 'Free', 'pricing.free.desc': 'For shops that only need to sell at the counter.',
     'pricing.free.staff': '2 staff per shop',
     'pricing.free.f1': 'Full-featured counter app',
     'pricing.free.f2': 'Unlimited counter devices and shops',
-    'pricing.free.f3': 'Web: shop settings, bank accounts, staff',
+    'pricing.free.f3': 'Web: staff and plan management',
     'pricing.free.cta': 'Get the counter app',
     'pricing.basic.name': 'Basic', 'pricing.basic.desc': 'Day-to-day sales and stock management.',
     'pricing.basic.staff': '5 staff per shop',
@@ -825,15 +831,17 @@ window.I18N = {
     'pricing.basic.f4': 'Orders, fulfilment, returns',
     'pricing.basic.f5': 'Stock, stock ledger, stocktakes',
     'pricing.basic.f6': 'Revenue and end-of-day reports, activity log',
+    'pricing.basic.f7': 'Purchasing, suppliers, payables',
+    'pricing.basic.f8': 'Cash book, household-business tax, S1a book',
     'pricing.contact': 'Contact us to subscribe',
     'pricing.pro.ribbon': 'Most complete',
-    'pricing.pro.name': 'Professional', 'pricing.pro.desc': 'Full financial books, purchasing, multiple shops.',
+    'pricing.pro.name': 'Professional', 'pricing.pro.desc': 'In-depth finance, advanced stock, multiple shops.',
     'pricing.pro.staff': '15 staff per shop',
     'pricing.pro.f1': 'Everything in Basic',
-    'pricing.pro.f2': 'Profit and loss, expenses, cash book, reconciliation',
-    'pricing.pro.f3': 'Household-business tax, S1a book',
-    'pricing.pro.f4': 'Purchasing, suppliers, payables',
-    'pricing.pro.f5': 'Batches and expiry, stock value, slow movers',
+    'pricing.pro.f2': 'Profit and loss, profit by item and by staff',
+    'pricing.pro.f3': 'Transfer reconciliation, cash closing',
+    'pricing.pro.f4': 'Bulk price changes, bulk cost entry, reorder suggestions',
+    'pricing.pro.f5': 'Batches and expiry, stock value, slow movers, stock transfers',
     'pricing.pro.f6': 'All shops combined',
     'pricing.pro.cta': 'Contact us for a 14-day trial',
     'pricing.n1': '14-day Professional trial, nothing to pay upfront: contact us to activate it.',
@@ -864,19 +872,21 @@ window.I18N = {
     'ai.q2': 'Anything I should look at?',
     'ai.a2': '<b>3 products</b> are running low, <b>1 customer</b> is 15 days overdue, and counter 2 has not synced since yesterday.',
     'ai.c1': 'Revenue, 7 days', 'ai.c2': 'Running low', 'ai.c3': 'Anything to look at?',
-    'ai.tier': 'The assistant answers within the data your shop\'s plan opens; profit and loss and the cash book, for example, need the <strong>Professional</strong> plan. Your question and the numbers needed to answer it go to the AI provider you chose: see the <a href="privacy.html#ben-ngoai">privacy policy</a>.',
+    'ai.tier': 'The assistant answers within the data your shop\'s plan opens; profit and loss and supplier payables, for example, need the <strong>Professional</strong> plan. Your question and the numbers needed to answer it go to the AI provider you chose: see the <a href="privacy.html#ben-ngoai">privacy policy</a>.',
     'alt.aiChat': 'Illustration of a conversation with the AI assistant',
     'faq.q8': 'Does the AI assistant cost extra?',
     'faq.a8': "NanoPOS charges nothing extra. The assistant uses the shop owner's own API key (Gemini, OpenAI or Anthropic), so AI usage is billed to you directly by that provider. Without a key the assistant does not run and nothing is charged.",
+    'faq.q9': 'Can I use the counter app on a computer?',
+    'faq.a9': 'Yes. Open the counter app in Chrome or Edge on the computer at your counter and sign in as you would on a phone. The page needs the internet to open; if the connection drops while you sell, you keep selling and orders sync once it is back. Receipts print through the browser print dialog, and USB barcode scanners work straight away.',
     'faq.q6': 'How do I try Nano Admin and Nano Manager?',
     'faq.a6': 'Message us on Zalo or call. We set up your shop and activate a 14-day Professional trial for you.',
     'contact.title': 'Start selling today',
     'contact.lead': 'Get the counter app to sell for free. To try Nano Admin and Nano Manager, contact us and we will activate it for you.',
-    'contact.download': 'Get the counter app', 'contact.talk': 'Trials and subscriptions',
-    'store.android': 'Get it on Google Play', 'store.ios': 'Download on the App Store',
+    'contact.download': 'Get or open the counter app', 'contact.talk': 'Trials and subscriptions',
+    'store.android': 'Get it on Google Play', 'store.ios': 'Download on the App Store', 'store.web': 'Open in the browser',
     'contact.zalo': 'Message on Zalo', 'contact.phone': 'Call us', 'contact.email': 'Email us',
     'contact.none': 'Contact details coming soon.',
-    'footer.terms': 'Terms of use', 'footer.privacy': 'Privacy policy'
+    'footer.guide': 'User guide', 'footer.terms': 'Terms of use', 'footer.privacy': 'Privacy policy'
   }
 };
 
@@ -922,14 +932,16 @@ window.I18N = {
     if (none) none.hidden = !!(S.zaloUrl || S.phone || S.email);
     document.querySelectorAll('[data-store]').forEach(function (el) {
       var key = el.getAttribute('data-store');
-      var url = key === 'android' ? S.androidUrl : S.iosUrl;
+      var url = key === 'android' ? S.androidUrl : key === 'ios' ? S.iosUrl : S.posWebUrl;
       if (url) {
         el.setAttribute('href', url);
+        if (key === 'web') el.setAttribute('target', '_blank');
         el.removeAttribute('aria-disabled');
         el.removeAttribute('role');
         el.textContent = dict['store.' + key];
       } else {
         el.removeAttribute('href');
+        el.removeAttribute('target');
         el.setAttribute('aria-disabled', 'true');
         el.setAttribute('role', 'link');
         el.textContent = dict['store.soon'] + ' ' + dict['store.name.' + key];

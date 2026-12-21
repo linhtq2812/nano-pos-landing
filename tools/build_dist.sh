@@ -11,7 +11,7 @@ out="$root/dist"
 rm -rf "$out"
 mkdir -p "$out"
 cd "$root"
-cp index.html privacy.html site-config.js favicon.svg apple-touch-icon.png _headers "$out/"
+cp index.html privacy.html guide.html site-config.js favicon.svg apple-touch-icon.png _headers "$out/"
 cp -R assets "$out/assets"
 
 if [ -n "${SITE_URL:-}" ]; then
@@ -32,7 +32,7 @@ open(path, "w", encoding="utf-8").write(s)
 PY
 fi
 
-for f in index.html privacy.html site-config.js assets/og.png _headers; do
+for f in index.html privacy.html guide.html site-config.js assets/og.png _headers; do
   test -f "$out/$f" || { echo "dist/$f missing" >&2; exit 1; }
 done
 echo "dist/ ready ($(find "$out" -type f | wc -l) files)"

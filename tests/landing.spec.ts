@@ -176,7 +176,7 @@ test('english page has no vietnamese left', async ({ page }) => {
 test('faq answers where data lives', async ({ page }) => {
   await page.goto('/index.html')
   await expect(page.locator('#faq')).toContainText('Dữ liệu')
-  await expect(page.locator('#faq details')).toHaveCount(8)
+  await expect(page.locator('#faq details')).toHaveCount(9)
 })
 
 test('tabs follow the aria tab pattern', async ({ page }) => {
@@ -303,3 +303,126 @@ test('privacy page covers the browser counter and the AI thread', async ({ page 
   await expect(body).toContainText('nội dung thông báo')
   await expect(body).toContainText('tới khi đóng tab')
 })
+
+test('browser counter button follows config', async ({ page }) => {
+  await page.goto('/index.html')
+  const web = page.locator('[data-store="web"]')
+  await expect(web).toHaveCount(1)
+  await expect(web).toHaveAttribute('aria-disabled', 'true')
+  await expect(web).not.toHaveAttribute('href', /.*/)
+  await expect(web).toContainText('Sắp có trên trình duyệt')
+  await expect(web).not.toHaveAttribute('target', /.*/)
+  await page.locator('[data-lang="en"]').first().click()
+  await expect(web).toContainText('Coming soon to the browser')
+
+  await page.addInitScript(() => {
+    ;(window as any).SITE_OVERRIDE = { posWebUrl: 'https://quay.example.vn' }
+    try { localStorage.removeItem('nanopos.lang') } catch {}
+  })
+  await page.goto('/index.html?vi')
+  await page.locator('[data-lang="vi"]').first().click()
+  await expect(web).toHaveAttribute('href', 'https://quay.example.vn')
+  await expect(web).not.toHaveAttribute('aria-disabled', 'true')
+  await expect(web).toHaveText('Mở trên trình duyệt')
+  await expect(web).toHaveAttribute('target', '_blank')
+})
+
+test('landing says the counter runs in the browser', async ({ page }) => {
+  await page.goto('/index.html')
+  for (const id of ['#apps', '#pos', '#faq', '#start']) await expect(page.locator(id)).toContainText('trình duyệt')
+  await expect(page.locator('.hero .lead')).toContainText('trình duyệt')
+})
+
+test('guide page lists the four flows', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/guide.html')
+  await expect(page.locator('h1')).toBeVisible()
+  for (const id of ['bat-dau', 'ban-hang', 'san-pham-kho', 'cuoi-ngay']) await expect(page.locator(`section#${id} h2`)).toBeVisible()
+  await expect(page.locator('a[href="index.html"]').first()).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('guide toc links resolve', async ({ page }) => {
+  await page.goto('/guide.html')
+  const hrefs = await page.locator('nav.toc a[href^="#"]').evaluateAll(as => as.map(a => a.getAttribute('href')!))
+  expect(hrefs.length).toBeGreaterThanOrEqual(16)
+  for (const h of hrefs) await expect(page.locator(h)).toHaveCount(1)
+})
+
+test('guide images resolve', async ({ page }) => {
+  await page.goto('/guide.html')
+  const srcs = await page.locator('main img').evaluateAll(is => is.map(i => (i as HTMLImageElement).src))
+  expect(srcs.length).toBeGreaterThanOrEqual(8)
+  for (const src of srcs) expect((await page.request.get(src)).status()).toBe(200)
+})
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`guide fits 360px ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.setViewportSize({ width: 360, height: 740 })
+    await page.goto('/guide.html')
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }))
+    expect(sw).toBeLessThanOrEqual(cw)
+  })
+}
+
+test('guide never promises self sign-up', async ({ page }) => {
+  await page.goto('/guide.html')
+  const text = (await page.locator('body').innerText()).toLowerCase()
+  for (const banned of ['đăng ký tài khoản', 'tự đăng ký', 'mã otp']) expect(text).not.toContain(banned)
+  await expect(page.locator('#mo-tai-khoan + p')).toContainText('liên hệ')
+})
+
+test('guide browser counter link follows config', async ({ page }) => {
+  await page.goto('/guide.html')
+  for (const el of await page.locator('[data-guide-link="posWebUrl"]').all()) await expect(el).toBeHidden()
+  await page.addInitScript(() => { ;(window as any).SITE_OVERRIDE = { posWebUrl: 'https://quay.example.vn' } })
+  await page.reload()
+  const link = page.locator('[data-guide-link="posWebUrl"]').first()
+  await expect(link).toBeVisible()
+  await expect(link).toHaveAttribute('href', 'https://quay.example.vn')
+})
+
+test('landing links to the guide', async ({ page }) => {
+  await page.goto('/index.html')
+  await expect(page.locator('.nav a[href="guide.html"]')).toBeVisible()
+  await expect(page.locator('.site-footer a[href="guide.html"]')).toBeVisible()
+  await page.locator('[data-lang="en"]').first().click()
+  await expect(page.locator('.nav a[href="guide.html"]')).toHaveText('Guide')
+  await page.setViewportSize({ width: 360, height: 740 })
+  await expect(page.locator('.mobile-nav a[href="guide.html"]')).toBeVisible()
+})
+
+test('guide refund step happens on a cancelled order', async ({ page }) => {
+  await page.goto('/guide.html')
+  const steps = page.locator('#huy-hoan-tien + ol')
+  await expect(steps).toContainText('Sau khi huỷ')
+  await expect(steps).toContainText('Hoàn tiền')
+})
+
+test('guide plan tags match the code gating', async ({ page }) => {
+  await page.goto('/guide.html')
+  for (const id of ['nhap-hang', 'so-quy', 'nhap-excel', 'kiem-kho', 'bao-cao-cuoi-ngay']) await expect(page.locator(`#${id} + .tags`)).toContainText('Cơ bản')
+  for (const id of ['lai-lo', 'chot-quy']) await expect(page.locator(`#${id} + .tags`)).toContainText('Chuyên nghiệp')
+  await expect(page.locator('#tai-khoan-nhan-tien ~ ol').first()).toContainText('gói trả phí')
+})
+
+test('pricing lists features on the plan the code opens them in', async ({ page }) => {
+  await page.goto('/index.html')
+  const [free, basic, pro] = await page.locator('#pricing .plan').all()
+  await expect(free).not.toContainText('tài khoản ngân hàng')
+  for (const t of [/Nhập hàng/, /sổ quỹ/i, /thuế/i]) await expect(basic).toContainText(t)
+  for (const t of [/Nhập hàng/, /sổ quỹ/i, /thuế/i]) await expect(pro).not.toContainText(t)
+  for (const t of ['Lãi lỗ', 'chốt quỹ', 'Đổi giá hàng loạt']) await expect(pro).toContainText(t)
+  for (const id of ['#admin', '#manager', '#ai']) await expect(page.locator(`${id} .tier-note`)).not.toContainText(/sổ quỹ/i)
+})
+
+for (const w of [961, 1000, 1040]) {
+  test(`no horizontal scroll ${w}px english`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 800 })
+    await page.goto('/index.html')
+    await page.locator('[data-lang="en"]').first().click()
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }))
+    expect(sw).toBeLessThanOrEqual(cw)
+  })
+}
