@@ -390,3 +390,17 @@ test('landing links to the guide', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await expect(page.locator('.mobile-nav a[href="guide.html"]')).toBeVisible()
 })
+
+test('guide refund step happens on a cancelled order', async ({ page }) => {
+  await page.goto('/guide.html')
+  const steps = page.locator('#huy-hoan-tien + ol')
+  await expect(steps).toContainText('Sau khi huỷ')
+  await expect(steps).toContainText('Hoàn tiền')
+})
+
+test('guide plan tags never promise more than the pricing table', async ({ page }) => {
+  await page.goto('/guide.html')
+  await expect(page.locator('#nhap-hang + .tags')).toContainText('Chuyên nghiệp')
+  await expect(page.locator('#so-quy + .tags')).toContainText('Chuyên nghiệp')
+  await expect(page.locator('#tai-khoan-nhan-tien ~ ol').first()).toContainText('gói trả phí')
+})

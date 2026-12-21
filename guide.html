@@ -145,7 +145,8 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
       <li><a href="#cuoi-ngay">Cuối ngày và báo cáo</a>
         <ol>
           <li><a href="#bao-cao-quay">Báo cáo trên app quầy</a></li>
-          <li><a href="#bao-cao-cuoi-ngay">Báo cáo cuối ngày, sổ quỹ</a></li>
+          <li><a href="#bao-cao-cuoi-ngay">Báo cáo cuối ngày</a></li>
+          <li><a href="#so-quy">Sổ quỹ</a></li>
           <li><a href="#lai-lo">Lãi lỗ</a></li>
           <li><a href="#chot-quy">Chốt quỹ</a></li>
           <li><a href="#nano-manager">Xem nhanh trên Nano Manager</a></li>
@@ -211,7 +212,7 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
       <div class="tags"><span class="tag">App quầy</span><span class="tag">Nano Admin</span><span class="tag">Chủ shop</span></div>
       <p>Có tài khoản ngân hàng thì app quầy hiện mã VietQR có sẵn số tiền cho khách quét. Tiền vào thẳng tài khoản của bạn.</p>
       <ol>
-        <li>Trên app quầy: <span class="ui">Cấu hình › Quản lý Ngân hàng Thụ hưởng › Thêm tài khoản nhận tiền</span>. Trên Nano Admin: <span class="ui">Cấu hình › Tài khoản ngân hàng › Thêm tài khoản</span>.</li>
+        <li>Trên app quầy: <span class="ui">Cấu hình › Quản lý Ngân hàng Thụ hưởng › Thêm tài khoản nhận tiền</span>. Trên Nano Admin (gói trả phí): <span class="ui">Cấu hình › Tài khoản ngân hàng › Thêm tài khoản</span>.</li>
         <li>Chọn <span class="ui">Ngân hàng</span>, nhập <span class="ui">Số tài khoản</span> và <span class="ui">Tên chủ tài khoản</span> (viết hoa, không dấu), bấm <span class="ui">Lưu</span>.</li>
         <li>Có nhiều tài khoản thì đặt một cái làm mặc định. Trên từng máy quầy, chọn tài khoản máy đó nhận ở <span class="ui">Tài khoản nhận trên máy này</span>.</li>
       </ol>
@@ -269,9 +270,8 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
 
       <h3 id="huy-hoan-tien">Huỷ đơn, hoàn tiền, trả hàng</h3>
       <ol>
-        <li>Trên app quầy, mở đơn ở tab <span class="ui">Báo cáo</span>, chọn <span class="ui">Tác vụ đơn hàng</span>.</li>
-        <li><span class="ui">Hủy đơn</span> (chủ shop): huỷ đơn, không tự trả tiền cho khách.</li>
-        <li><span class="ui">Hoàn tiền</span> (chủ shop, quản lý; cần mạng): nhập số tiền, cách hoàn và lý do, bấm <span class="ui">Xác nhận đã hoàn</span>.</li>
+        <li>Trên app quầy, mở đơn ở tab <span class="ui">Báo cáo</span>. Chủ shop bấm nút ⋮ (<span class="ui">Tác vụ đơn hàng</span>) rồi chọn <span class="ui">Hủy đơn</span>. Huỷ đơn không tự trả tiền cho khách.</li>
+        <li>Sau khi huỷ, mở lại đơn đó: nút <span class="ui">Hoàn tiền</span> hiện dưới thông tin đơn (chủ shop hoặc quản lý, cần mạng). Nhập số tiền, cách hoàn và lý do, bấm <span class="ui">Xác nhận đã hoàn</span>. Đơn chuyển khoản phải đối soát xong mới hoàn được.</li>
         <li>Khách trả lại một vài món: làm trên Nano Admin, mở đơn ở <span class="ui">Bán hàng › Đơn hàng</span> rồi bấm <span class="ui">Trả hàng</span>. Danh sách ở <span class="ui">Phiếu trả hàng</span>.</li>
       </ol>
     </section>
@@ -302,7 +302,7 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
       <div class="shots"><figure class="desk"><img src="assets/shots/admin-inventory.webp" alt="Danh sách tồn kho trên Nano Admin" width="1440" height="900" loading="lazy"><figcaption>Tồn kho trên Nano Admin</figcaption></figure></div>
 
       <h3 id="nhap-hang">Nhập hàng từ nhà cung cấp</h3>
-      <div class="tags"><span class="tag">Nano Admin</span><span class="tag">Nano Manager</span><span class="tag plan">Gói Cơ bản trở lên</span></div>
+      <div class="tags"><span class="tag">Nano Admin</span><span class="tag">Nano Manager</span><span class="tag pro">Gói Chuyên nghiệp</span></div>
       <ol>
         <li>Nano Admin: <span class="ui">Mua hàng › Phiếu nhập hàng › Tạo phiếu nhập</span>. Nano Manager: mục <span class="ui">Nhập hàng</span>, quét mã từng món bằng camera.</li>
         <li>Chọn <span class="ui">Nhà cung cấp</span> (không bắt buộc), <span class="ui">Thêm sản phẩm</span> với số lượng và giá nhập. Hàng được tặng thì dùng <span class="ui">Thêm dòng tặng</span>.</li>
@@ -336,12 +336,17 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
       </ol>
       <div class="shots"><figure class="phone"><img src="assets/shots/pos-report.webp" alt="Báo cáo doanh thu trên app quầy" width="720" height="1560" loading="lazy"><figcaption>Báo cáo trên app quầy</figcaption></figure></div>
 
-      <h3 id="bao-cao-cuoi-ngay">Báo cáo cuối ngày, sổ quỹ</h3>
+      <h3 id="bao-cao-cuoi-ngay">Báo cáo cuối ngày</h3>
       <div class="tags"><span class="tag">Nano Admin</span><span class="tag plan">Gói Cơ bản trở lên</span></div>
       <ol>
         <li><span class="ui">Tài chính › Báo cáo cuối ngày</span>: bán hàng, theo hình thức bán, thu chi, tồn quỹ, hàng hoá trong ngày.</li>
-        <li><span class="ui">Tài chính › Sổ quỹ</span>: ghi các khoản thu chi ngoài bán hàng (tiền điện, tiền nhà…) để tồn quỹ đúng.</li>
         <li><span class="ui">Tổng quan</span> và <span class="ui">Doanh thu theo phương thức</span> cho cái nhìn nhanh theo ngày, tuần, tháng.</li>
+      </ol>
+
+      <h3 id="so-quy">Sổ quỹ</h3>
+      <div class="tags"><span class="tag">Nano Admin</span><span class="tag">Nano Manager</span><span class="tag pro">Gói Chuyên nghiệp</span></div>
+      <ol>
+        <li><span class="ui">Tài chính › Sổ quỹ</span>: ghi các khoản thu chi ngoài bán hàng (tiền điện, tiền nhà…) để tồn quỹ đúng.</li>
       </ol>
       <div class="shots"><figure class="desk"><img src="assets/shots/admin-cashbook.webp" alt="Sổ quỹ thu chi trên Nano Admin" width="1440" height="900" loading="lazy"><figcaption>Sổ quỹ trên Nano Admin</figcaption></figure></div>
 
