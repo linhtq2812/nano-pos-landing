@@ -176,7 +176,7 @@ test('english page has no vietnamese left', async ({ page }) => {
 test('faq answers where data lives', async ({ page }) => {
   await page.goto('/index.html')
   await expect(page.locator('#faq')).toContainText('Dữ liệu')
-  await expect(page.locator('#faq details')).toHaveCount(8)
+  await expect(page.locator('#faq details')).toHaveCount(9)
 })
 
 test('tabs follow the aria tab pattern', async ({ page }) => {
@@ -302,4 +302,31 @@ test('privacy page covers the browser counter and the AI thread', async ({ page 
   await expect(body).toContainText('Xoá dữ liệu NanoPOS trên máy này')
   await expect(body).toContainText('nội dung thông báo')
   await expect(body).toContainText('tới khi đóng tab')
+})
+
+test('browser counter button follows config', async ({ page }) => {
+  await page.goto('/index.html')
+  const web = page.locator('[data-store="web"]')
+  await expect(web).toHaveCount(1)
+  await expect(web).toHaveAttribute('aria-disabled', 'true')
+  await expect(web).not.toHaveAttribute('href', /.*/)
+  await expect(web).toContainText('Sắp có trên trình duyệt')
+  await page.locator('[data-lang="en"]').first().click()
+  await expect(web).toContainText('Coming soon to the browser')
+
+  await page.addInitScript(() => {
+    ;(window as any).SITE_OVERRIDE = { posWebUrl: 'https://quay.example.vn' }
+    try { localStorage.removeItem('nanopos.lang') } catch {}
+  })
+  await page.goto('/index.html?vi')
+  await page.locator('[data-lang="vi"]').first().click()
+  await expect(web).toHaveAttribute('href', 'https://quay.example.vn')
+  await expect(web).not.toHaveAttribute('aria-disabled', 'true')
+  await expect(web).toHaveText('Mở trên trình duyệt')
+})
+
+test('landing says the counter runs in the browser', async ({ page }) => {
+  await page.goto('/index.html')
+  for (const id of ['#apps', '#pos', '#faq', '#start']) await expect(page.locator(id)).toContainText('trình duyệt')
+  await expect(page.locator('.hero .lead')).toContainText('trình duyệt')
 })
