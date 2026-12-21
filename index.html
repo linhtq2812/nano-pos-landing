@@ -97,7 +97,7 @@ section.soft { background: var(--bg-soft); }
 .lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .header-cta { min-height: 42px; padding: 0 18px; font-size: .9rem; box-shadow: none; }
 .mobile-nav { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav { display: none; } .lang { margin-left: auto; }
   .mobile-nav { display: flex; gap: 6px; overflow-x: auto; padding: 0 var(--gutter) 10px; scrollbar-width: none; }
   .mobile-nav::-webkit-scrollbar { display: none; }
@@ -303,7 +303,7 @@ section.night .tier-note strong { color: #F1F5F9; }
 .site-footer .foot-apps { display: flex; gap: 8px; }
 .site-footer .foot-apps img { width: 26px; height: 26px; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
-.site-footer nav a { text-decoration: none; }
+.site-footer nav a, .site-footer .foot-guide { text-decoration: none; }
 .site-footer nav a:hover { color: var(--text); }
 [hidden] { display: none !important; }
 @media (max-width: 600px) { section { padding: 72px 0; } .btn-row .btn { flex: 1 1 auto; } }
@@ -354,6 +354,7 @@ section.night .tier-note strong { color: #F1F5F9; }
       <a href="#pos" data-i18n="nav.features">Tính năng</a>
       <a href="#pricing" data-i18n="nav.pricing">Bảng giá</a>
       <a href="#faq" data-i18n="nav.faq">Hỏi đáp</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
       <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -367,6 +368,7 @@ section.night .tier-note strong { color: #F1F5F9; }
     <a href="#pos" data-i18n="nav.features">Tính năng</a>
     <a href="#pricing" data-i18n="nav.pricing">Bảng giá</a>
     <a href="#faq" data-i18n="nav.faq">Hỏi đáp</a>
+      <a href="guide.html" data-i18n="nav.guide">Hướng dẫn</a>
     <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
   </nav>
 </header>
@@ -712,7 +714,7 @@ section.night .tier-note strong { color: #F1F5F9; }
   <div class="wrap">
     <div class="foot-brand">
       <img src="assets/brand/pos.svg" alt="" width="30" height="30">
-      <span><b>NanoPOS</b> · © <span id="year">2026</span></span>
+      <span><b>NanoPOS</b> · © <span id="year">2026</span> · <a class="foot-guide" href="guide.html" data-i18n="footer.guide">Hướng dẫn sử dụng</a></span>
     </div>
     <div class="foot-apps" aria-hidden="true"><img src="assets/brand/pos.svg" alt="" width="26" height="26"><img src="assets/brand/manager.svg" alt="" width="26" height="26"><img src="assets/brand/admin.svg" alt="" width="26" height="26"></div>
     <nav aria-label="Pháp lý" data-i18n-attr="aria-label:aria.legal">
@@ -734,7 +736,7 @@ window.I18N = {
     'meta.title': 'NanoPOS: free point-of-sale app, manage your shop from anywhere',
     'meta.desc': 'The NanoPOS counter app is free, keeps selling offline and takes VietQR payments. Add Nano Admin and Nano Manager for inventory, finance and multiple shops.',
     'store.soon': 'Coming soon to',
-    'nav.apps': 'Apps', 'nav.features': 'Features', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.contact': 'Contact',
+    'nav.apps': 'Apps', 'nav.features': 'Features', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ', 'nav.guide': 'Guide', 'nav.contact': 'Contact',
     'nav.cta': 'Get the free app',
     'hero.eyebrow': 'Point of sale for small shops',
     'hero.title': 'Sell <span class="grad">for free</span>.<br>Manage from anywhere as you grow.',
@@ -880,7 +882,7 @@ window.I18N = {
     'store.android': 'Get it on Google Play', 'store.ios': 'Download on the App Store', 'store.web': 'Open in the browser',
     'contact.zalo': 'Message on Zalo', 'contact.phone': 'Call us', 'contact.email': 'Email us',
     'contact.none': 'Contact details coming soon.',
-    'footer.terms': 'Terms of use', 'footer.privacy': 'Privacy policy'
+    'footer.guide': 'User guide', 'footer.terms': 'Terms of use', 'footer.privacy': 'Privacy policy'
   }
 };
 

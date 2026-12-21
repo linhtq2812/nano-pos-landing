@@ -380,3 +380,13 @@ test('guide browser counter link follows config', async ({ page }) => {
   await expect(link).toBeVisible()
   await expect(link).toHaveAttribute('href', 'https://quay.example.vn')
 })
+
+test('landing links to the guide', async ({ page }) => {
+  await page.goto('/index.html')
+  await expect(page.locator('.nav a[href="guide.html"]')).toBeVisible()
+  await expect(page.locator('.site-footer a[href="guide.html"]')).toBeVisible()
+  await page.locator('[data-lang="en"]').first().click()
+  await expect(page.locator('.nav a[href="guide.html"]')).toHaveText('Guide')
+  await page.setViewportSize({ width: 360, height: 740 })
+  await expect(page.locator('.mobile-nav a[href="guide.html"]')).toBeVisible()
+})
