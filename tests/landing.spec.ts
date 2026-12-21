@@ -330,3 +330,53 @@ test('landing says the counter runs in the browser', async ({ page }) => {
   for (const id of ['#apps', '#pos', '#faq', '#start']) await expect(page.locator(id)).toContainText('trình duyệt')
   await expect(page.locator('.hero .lead')).toContainText('trình duyệt')
 })
+
+test('guide page lists the four flows', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/guide.html')
+  await expect(page.locator('h1')).toBeVisible()
+  for (const id of ['bat-dau', 'ban-hang', 'san-pham-kho', 'cuoi-ngay']) await expect(page.locator(`section#${id} h2`)).toBeVisible()
+  await expect(page.locator('a[href="index.html"]').first()).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('guide toc links resolve', async ({ page }) => {
+  await page.goto('/guide.html')
+  const hrefs = await page.locator('nav.toc a[href^="#"]').evaluateAll(as => as.map(a => a.getAttribute('href')!))
+  expect(hrefs.length).toBeGreaterThanOrEqual(16)
+  for (const h of hrefs) await expect(page.locator(h)).toHaveCount(1)
+})
+
+test('guide images resolve', async ({ page }) => {
+  await page.goto('/guide.html')
+  const srcs = await page.locator('main img').evaluateAll(is => is.map(i => (i as HTMLImageElement).src))
+  expect(srcs.length).toBeGreaterThanOrEqual(8)
+  for (const src of srcs) expect((await page.request.get(src)).status()).toBe(200)
+})
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`guide fits 360px ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.setViewportSize({ width: 360, height: 740 })
+    await page.goto('/guide.html')
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }))
+    expect(sw).toBeLessThanOrEqual(cw)
+  })
+}
+
+test('guide never promises self sign-up', async ({ page }) => {
+  await page.goto('/guide.html')
+  const text = (await page.locator('body').innerText()).toLowerCase()
+  for (const banned of ['đăng ký tài khoản', 'tự đăng ký', 'mã otp']) expect(text).not.toContain(banned)
+  await expect(page.locator('#mo-tai-khoan + p')).toContainText('liên hệ')
+})
+
+test('guide browser counter link follows config', async ({ page }) => {
+  await page.goto('/guide.html')
+  for (const el of await page.locator('[data-guide-link="posWebUrl"]').all()) await expect(el).toBeHidden()
+  await page.addInitScript(() => { ;(window as any).SITE_OVERRIDE = { posWebUrl: 'https://quay.example.vn' } })
+  await page.reload()
+  const link = page.locator('[data-guide-link="posWebUrl"]').first()
+  await expect(link).toBeVisible()
+  await expect(link).toHaveAttribute('href', 'https://quay.example.vn')
+})
