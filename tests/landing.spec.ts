@@ -311,6 +311,7 @@ test('browser counter button follows config', async ({ page }) => {
   await expect(web).toHaveAttribute('aria-disabled', 'true')
   await expect(web).not.toHaveAttribute('href', /.*/)
   await expect(web).toContainText('Sắp có trên trình duyệt')
+  await expect(web).not.toHaveAttribute('target', /.*/)
   await page.locator('[data-lang="en"]').first().click()
   await expect(web).toContainText('Coming soon to the browser')
 
@@ -323,6 +324,7 @@ test('browser counter button follows config', async ({ page }) => {
   await expect(web).toHaveAttribute('href', 'https://quay.example.vn')
   await expect(web).not.toHaveAttribute('aria-disabled', 'true')
   await expect(web).toHaveText('Mở trên trình duyệt')
+  await expect(web).toHaveAttribute('target', '_blank')
 })
 
 test('landing says the counter runs in the browser', async ({ page }) => {
@@ -398,9 +400,29 @@ test('guide refund step happens on a cancelled order', async ({ page }) => {
   await expect(steps).toContainText('Hoàn tiền')
 })
 
-test('guide plan tags never promise more than the pricing table', async ({ page }) => {
+test('guide plan tags match the code gating', async ({ page }) => {
   await page.goto('/guide.html')
-  await expect(page.locator('#nhap-hang + .tags')).toContainText('Chuyên nghiệp')
-  await expect(page.locator('#so-quy + .tags')).toContainText('Chuyên nghiệp')
+  for (const id of ['nhap-hang', 'so-quy', 'nhap-excel', 'kiem-kho', 'bao-cao-cuoi-ngay']) await expect(page.locator(`#${id} + .tags`)).toContainText('Cơ bản')
+  for (const id of ['lai-lo', 'chot-quy']) await expect(page.locator(`#${id} + .tags`)).toContainText('Chuyên nghiệp')
   await expect(page.locator('#tai-khoan-nhan-tien ~ ol').first()).toContainText('gói trả phí')
 })
+
+test('pricing lists features on the plan the code opens them in', async ({ page }) => {
+  await page.goto('/index.html')
+  const [free, basic, pro] = await page.locator('#pricing .plan').all()
+  await expect(free).not.toContainText('tài khoản ngân hàng')
+  for (const t of [/Nhập hàng/, /sổ quỹ/i, /thuế/i]) await expect(basic).toContainText(t)
+  for (const t of [/Nhập hàng/, /sổ quỹ/i, /thuế/i]) await expect(pro).not.toContainText(t)
+  for (const t of ['Lãi lỗ', 'chốt quỹ', 'Đổi giá hàng loạt']) await expect(pro).toContainText(t)
+  for (const id of ['#admin', '#manager', '#ai']) await expect(page.locator(`${id} .tier-note`)).not.toContainText(/sổ quỹ/i)
+})
+
+for (const w of [961, 1000, 1040]) {
+  test(`no horizontal scroll ${w}px english`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 800 })
+    await page.goto('/index.html')
+    await page.locator('[data-lang="en"]').first().click()
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }))
+    expect(sw).toBeLessThanOrEqual(cw)
+  })
+}
