@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
 
+// The shipped site-config.js holds real links; tests of the "empty" state blank them.
+const EMPTY_SITE = { zaloUrl: '', phone: '', email: '', androidUrl: '', iosUrl: '', termsUrl: '', webAppUrl: '', posWebUrl: '' }
+const blankSite = (page: Page) =>
+  page.addInitScript(site => { ;(window as any).SITE_OVERRIDE = site }, EMPTY_SITE)
+
 const collectErrors = (page: Page) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
@@ -10,6 +15,7 @@ const collectErrors = (page: Page) => {
 }
 
 test('empty config hides contact', async ({ page }) => {
+  await blankSite(page)
   await page.goto('/index.html')
   await expect(page.locator('a[href=""], a[href="tel:"], a[href="mailto:"]')).toHaveCount(0)
   for (const key of ['zalo', 'phone', 'email', 'terms']) {
@@ -305,6 +311,7 @@ test('privacy page covers the browser counter and the AI thread', async ({ page 
 })
 
 test('browser counter button follows config', async ({ page }) => {
+  await blankSite(page)
   await page.goto('/index.html')
   const web = page.locator('[data-store="web"]')
   await expect(web).toHaveCount(1)
@@ -374,6 +381,7 @@ test('guide never promises self sign-up', async ({ page }) => {
 })
 
 test('guide browser counter link follows config', async ({ page }) => {
+  await blankSite(page)
   await page.goto('/guide.html')
   for (const el of await page.locator('[data-guide-link="posWebUrl"]').all()) await expect(el).toBeHidden()
   await page.addInitScript(() => { ;(window as any).SITE_OVERRIDE = { posWebUrl: 'https://quay.example.vn' } })
