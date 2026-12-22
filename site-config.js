@@ -11,7 +11,7 @@ window.SITE = Object.assign({
   termsUrl: '',
   privacyUrl: 'privacy.html',
   webAppUrl: 'https://nano-pos-web.vercel.app',   // Nano Admin sign-in page
-  posWebUrl: 'https://nanopos.quanglinh256789@gmail.workers.dev',   // counter app in the browser (Flutter web) sign-in page
+  posWebUrl: 'https://nanopos.quanglinh256789.workers.dev',   // counter app in the browser (Flutter web) sign-in page
 
   // Privacy page facts. Fill all four (and have the text reviewed) before launch.
   controllerName: '',      // who is responsible for the data, e.g. the registered household business
