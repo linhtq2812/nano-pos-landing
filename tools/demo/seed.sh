@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Demo shop "Tạp hoá Hoa Mai" for landing screenshots. LOCAL Supabase only.
+# Demo shop "Hoa Mai" for landing screenshots. LOCAL Supabase only.
 # Usage: bash tools/demo/seed.sh   (run from anywhere; nano-pos-db must be ../nano-pos-db)
 # Re-running is safe: fixed ids, on conflict do nothing; orders are only added once.
 set -euo pipefail

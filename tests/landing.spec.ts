@@ -187,11 +187,11 @@ test('faq answers where data lives', async ({ page }) => {
 
 test('tabs follow the aria tab pattern', async ({ page }) => {
   await page.goto('/index.html')
-  const list = page.locator('#admin [role="tablist"]')
+  const list = page.locator('#money [role="tablist"]')
   const tabs = list.locator('[role="tab"]')
   await expect(tabs.nth(0)).toHaveAttribute('tabindex', '0')
   await expect(tabs.nth(1)).toHaveAttribute('tabindex', '-1')
-  for (const panel of await page.locator('#admin [role="tabpanel"]').all()) {
+  for (const panel of await page.locator('#money [role="tabpanel"]').all()) {
     const by = await panel.getAttribute('aria-labelledby')
     expect(by).toBeTruthy()
     await expect(page.locator(`#${by}`)).toHaveAttribute('role', 'tab')
@@ -336,8 +336,7 @@ test('browser counter button follows config', async ({ page }) => {
 
 test('landing says the counter runs in the browser', async ({ page }) => {
   await page.goto('/index.html')
-  for (const id of ['#apps', '#pos', '#faq', '#start']) await expect(page.locator(id)).toContainText('trình duyệt')
-  await expect(page.locator('.hero .lead')).toContainText('trình duyệt')
+  for (const id of ['#apps', '#faq']) await expect(page.locator(id)).toContainText('trình duyệt')
 })
 
 test('guide page lists the four flows', async ({ page }) => {
@@ -422,7 +421,7 @@ test('pricing lists features on the plan the code opens them in', async ({ page 
   for (const t of [/Nhập hàng/, /sổ quỹ/i, /thuế/i]) await expect(basic).toContainText(t)
   for (const t of [/Nhập hàng/, /sổ quỹ/i, /thuế/i]) await expect(pro).not.toContainText(t)
   for (const t of ['Lãi lỗ', 'chốt quỹ', 'Đổi giá hàng loạt']) await expect(pro).toContainText(t)
-  for (const id of ['#admin', '#manager', '#ai']) await expect(page.locator(`${id} .tier-note`)).not.toContainText(/sổ quỹ/i)
+  for (const id of ['#stock', '#money', '#ai']) await expect(page.locator(`${id} .tier-note`)).not.toContainText(/sổ quỹ/i)
 })
 
 for (const w of [961, 1000, 1040]) {
@@ -434,3 +433,46 @@ for (const w of [961, 1000, 1040]) {
     expect(sw).toBeLessThanOrEqual(cw)
   })
 }
+
+test('page tells the story in order', async ({ page }) => {
+  await page.goto('/index.html')
+  const ids = await page.locator('main > section[id]').evaluateAll(els => els.map(e => e.id))
+  expect(ids).toEqual(['pain', 'pos', 'stock', 'money', 'grow', 'apps', 'ai', 'start', 'pricing', 'faq', 'contact'])
+  await expect(page.locator('#pain article')).toHaveCount(4)
+  await expect(page.locator('#grow article')).toHaveCount(3)
+})
+
+test('slogan leads in both languages', async ({ page }) => {
+  await page.goto('/index.html')
+  await expect(page.locator('h1')).toHaveText('Nhỏ gọn cho bài toán lớn.')
+  await page.locator('[data-lang="en"]').first().click()
+  await expect(page.locator('h1')).toHaveText('Small tool, big problems solved.')
+})
+
+test('copy speaks the shop owner\'s language', async ({ page }) => {
+  await page.goto('/index.html')
+  const { vi, en } = await page.evaluate(() => {
+    const d = (window as any).I18N
+    return { vi: JSON.stringify(d.vi), en: JSON.stringify(d.en) }
+  })
+  expect(vi).not.toMatch(/đồng bộ|cơ sở dữ liệu|máy chủ|API|web quản trị|hệ thống/i)
+  expect(en).not.toMatch(/\bsync|database|server|API\b|admin web/i)
+})
+
+test('in-page links have a target', async ({ page }) => {
+  await page.goto('/index.html')
+  const missing = await page.locator('a[href^="#"]').evaluateAll(as =>
+    as.map(a => a.getAttribute('href')!).filter(h => !document.querySelector(h)))
+  expect(missing).toEqual([])
+})
+
+test('copy never names a contact channel that may be empty', async ({ page }) => {
+  await page.goto('/index.html')
+  for (const id of ['#faq', '#start', '#contact h2 + p']) await expect(page.locator(id)).not.toContainText(/zalo|gọi/i)
+})
+
+test('benefit sections say which plan opens them', async ({ page }) => {
+  await page.goto('/index.html')
+  await expect(page.locator('#pos .tier-note')).toContainText('Miễn phí')
+  for (const id of ['#stock', '#money']) await expect(page.locator(`${id} .tier-note`)).toContainText('Chuyên nghiệp')
+})
