@@ -1,5 +1,5 @@
--- Demo data for landing screenshots: one merchant, one shop "Tạp hoá Hoa Mai",
--- ~40 grocery products, customers, suppliers and ~35 days of counter sales.
+-- Demo data for landing screenshots: one merchant, one shop "Hoa Mai",
+-- ~36 personal-care, household and accessory products, customers, suppliers and ~35 days of counter sales.
 -- LOCAL Supabase only (tools/demo/seed.sh checks the URL). Called with -v email=...
 --
 -- Rows are written as the owner (role authenticated + JWT claims), the same path the
@@ -15,7 +15,7 @@ values ('d0000000-0000-4000-8000-000000000001', 'Hoa Mai', :'owner', 'Hộ kinh 
 on conflict do nothing;
 insert into public.shops (id, merchant_id, name, code, address_line, phone, is_default)
 values ('d0000000-0000-4000-8000-000000000002', 'd0000000-0000-4000-8000-000000000001',
-        'Tạp hoá Hoa Mai', 'HM01', '12 Lê Lợi, Phường Bến Thành', '0901234567', true)
+        'Hoa Mai', 'HM01', '12 Lê Lợi, Phường Bến Thành', '0901234567', true)
 on conflict do nothing;
 insert into public.shop_members (user_id, shop_id, role, display_name)
 values (:'owner', 'd0000000-0000-4000-8000-000000000002', 'owner', 'Chị Mai')
@@ -52,48 +52,48 @@ begin
   -- Categories
   insert into categories (id, shop_id, name, last_updated)
   select md5('cat-' || c)::uuid, v_shop, c, v_now
-    from unnest(array['Đồ uống','Sữa','Mì & đồ khô','Gia vị','Bánh kẹo','Vệ sinh','Gia dụng']) c
+    from unnest(array['Chăm sóc da','Chăm sóc cá nhân','Trang điểm','Gia dụng','Nhà bếp','Phụ kiện','Quà tặng']) c
   on conflict do nothing;
 
   -- Products: name, category, unit, price, cost, stock, low-stock threshold
   for r in
     select * from (values
-      ('Nước suối Lavie 500ml','Đồ uống','Chai', 6000, 3800, 180, 24),
-      ('Coca-Cola lon 320ml','Đồ uống','Lon', 10000, 7200, 140, 24),
-      ('Pepsi lon 320ml','Đồ uống','Lon', 10000, 7100, 96, 24),
-      ('Trà xanh Không Độ 455ml','Đồ uống','Chai', 10000, 7000, 72, 24),
-      ('Nước tăng lực Sting','Đồ uống','Chai', 12000, 8300, 60, 24),
-      ('Bia Tiger lon 330ml','Đồ uống','Lon', 19000, 15500, 120, 24),
-      ('Cà phê G7 hộp 18 gói','Đồ uống','Hộp', 58000, 46000, 22, 6),
-      ('Sữa tươi Vinamilk 180ml','Sữa','Hộp', 8000, 6100, 200, 48),
-      ('Sữa đặc Ông Thọ','Sữa','Lon', 26000, 21000, 40, 10),
-      ('Sữa chua Vinamilk lốc 4','Sữa','Lốc', 28000, 22500, 18, 8),
-      ('Mì Hảo Hảo tôm chua cay','Mì & đồ khô','Gói', 5000, 3700, 300, 60),
-      ('Mì Omachi sườn','Mì & đồ khô','Gói', 9000, 6800, 120, 30),
-      ('Phở bò Vifon','Mì & đồ khô','Gói', 9000, 6500, 4, 20),
-      ('Gạo ST25 túi 5kg','Mì & đồ khô','Túi', 185000, 152000, 25, 5),
-      ('Trứng gà hộp 10','Mì & đồ khô','Hộp', 36000, 29000, 30, 10),
-      ('Dầu ăn Neptune 1L','Gia vị','Chai', 62000, 51000, 28, 6),
-      ('Nước mắm Nam Ngư 750ml','Gia vị','Chai', 42000, 33000, 34, 8),
-      ('Nước tương Chinsu 500ml','Gia vị','Chai', 22000, 16500, 40, 8),
-      ('Muối chấm Hảo Hảo','Gia vị','Gói', 15000, 10500, 36, 8),
-      ('Hạt nêm Knorr 400g','Gia vị','Gói', 38000, 30500, 3, 8),
-      ('Đường trắng Biên Hoà 1kg','Gia vị','Gói', 29000, 23500, 26, 6),
-      ('Bánh Oreo 133g','Bánh kẹo','Gói', 21000, 15800, 45, 10),
-      ('Snack Oishi tôm cay','Bánh kẹo','Gói', 6000, 4100, 150, 30),
-      ('Bánh Chocopie hộp 12','Bánh kẹo','Hộp', 58000, 47000, 20, 5),
-      ('Kẹo Alpenliebe gói','Bánh kẹo','Gói', 18000, 13000, 30, 6),
-      ('Bột giặt Omo 800g','Vệ sinh','Túi', 49000, 39500, 30, 6),
-      ('Nước rửa chén Sunlight 750g','Vệ sinh','Chai', 32000, 25000, 26, 6),
-      ('Nước tẩy rửa Vim 880ml','Vệ sinh','Chai', 39000, 31000, 2, 6),
-      ('Dầu gội Clear 340g','Vệ sinh','Chai', 98000, 79000, 14, 4),
-      ('Kem đánh răng P/S 230g','Vệ sinh','Tuýp', 36000, 28000, 32, 8),
-      ('Giấy vệ sinh Pulppy 10 cuộn','Vệ sinh','Bịch', 69000, 55000, 18, 5),
-      ('Khăn giấy Let-green','Gia dụng','Gói', 12000, 8000, 60, 12),
-      ('Pin AA Panasonic vỉ 2','Gia dụng','Vỉ', 16000, 11000, 40, 6),
-      ('Bật lửa Thống Nhất','Gia dụng','Cái', 5000, 2800, 80, 12),
-      ('Túi rác đen cuộn','Gia dụng','Cuộn', 15000, 10000, 35, 8),
-      ('Bánh mì que Pháp gói','Bánh kẹo','Gói', 8000, 5000, 12, 4)
+      ('Kem chống nắng 50ml','Chăm sóc da','Tuýp', 245000, 168000, 42, 10),
+      ('Sữa rửa mặt 150ml','Chăm sóc da','Tuýp', 129000, 86000, 56, 12),
+      ('Nước hoa hồng 200ml','Chăm sóc da','Chai', 139000, 94000, 31, 8),
+      ('Tinh chất dưỡng ẩm 30ml','Chăm sóc da','Chai', 289000, 196000, 18, 6),
+      ('Kem dưỡng ẩm 50g','Chăm sóc da','Hũ', 219000, 149000, 24, 6),
+      ('Mặt nạ giấy','Chăm sóc da','Gói', 19000, 12000, 240, 40),
+      ('Kem dưỡng tay 30ml','Chăm sóc cá nhân','Tuýp', 55000, 35000, 64, 12),
+      ('Dầu gội thảo dược 300ml','Chăm sóc cá nhân','Chai', 119000, 81000, 3, 8),
+      ('Dầu xả 300ml','Chăm sóc cá nhân','Chai', 115000, 78000, 26, 8),
+      ('Sữa tắm 500ml','Chăm sóc cá nhân','Chai', 135000, 92000, 38, 8),
+      ('Bàn chải tre','Chăm sóc cá nhân','Cái', 29000, 16000, 90, 15),
+      ('Khăn mặt cotton','Chăm sóc cá nhân','Cái', 35000, 20000, 110, 20),
+      ('Khăn tắm cotton','Chăm sóc cá nhân','Cái', 125000, 79000, 45, 10),
+      ('Bông tẩy trang 120 miếng','Chăm sóc cá nhân','Gói', 39000, 25000, 75, 15),
+      ('Son dưỡng môi','Trang điểm','Thỏi', 69000, 43000, 58, 12),
+      ('Son kem lì','Trang điểm','Thỏi', 179000, 118000, 2, 8),
+      ('Phấn phủ kiềm dầu','Trang điểm','Hộp', 189000, 127000, 17, 5),
+      ('Cọ trang điểm bộ 5','Trang điểm','Bộ', 165000, 104000, 14, 4),
+      ('Bình giữ nhiệt 500ml','Gia dụng','Cái', 259000, 172000, 28, 6),
+      ('Hộp khăn giấy gỗ','Gia dụng','Cái', 95000, 59000, 22, 5),
+      ('Đèn ngủ cảm ứng','Gia dụng','Cái', 189000, 121000, 12, 4),
+      ('Nến thơm 180g','Gia dụng','Hũ', 149000, 92000, 33, 8),
+      ('Móc áo gỗ bộ 5','Gia dụng','Bộ', 89000, 54000, 40, 8),
+      ('Giỏ đựng đồ vải','Gia dụng','Cái', 79000, 47000, 4, 6),
+      ('Hộp cơm giữ nhiệt','Nhà bếp','Cái', 229000, 152000, 19, 5),
+      ('Ly thuỷ tinh bộ 4','Nhà bếp','Bộ', 145000, 93000, 21, 5),
+      ('Khăn lau bếp gói 5','Nhà bếp','Gói', 45000, 27000, 70, 12),
+      ('Túi vải đi chợ','Nhà bếp','Cái', 39000, 22000, 95, 15),
+      ('Dao gọt trái cây','Nhà bếp','Cái', 49000, 29000, 36, 8),
+      ('Kẹp tóc','Phụ kiện','Cái', 25000, 13000, 160, 25),
+      ('Dây buộc tóc vỉ 6','Phụ kiện','Vỉ', 22000, 11000, 180, 25),
+      ('Ô gấp','Phụ kiện','Cái', 119000, 74000, 27, 6),
+      ('Túi tote canvas','Phụ kiện','Cái', 109000, 65000, 30, 6),
+      ('Sổ tay bìa cứng','Quà tặng','Cuốn', 59000, 35000, 48, 10),
+      ('Thiệp chúc mừng','Quà tặng','Cái', 18000, 8000, 130, 20),
+      ('Hộp quà size M','Quà tặng','Cái', 32000, 18000, 55, 10)
     ) t(name, cat, unit, price, cost, stock, low)
   loop
     insert into products (id, shop_id, name, category_id, last_updated)
@@ -119,28 +119,28 @@ begin
 
   -- Receiving bank account for VietQR. Fictional number and holder, never a real one.
   insert into shop_bank_accounts (id, shop_id, bank_code, account_no, account_name, is_default, last_updated)
-  values ('d0000000-0000-4000-8000-0000000000b1', v_shop, 'VCB', '1023456789', 'TAP HOA HOA MAI', true, v_now)
+  values ('d0000000-0000-4000-8000-0000000000b1', v_shop, 'VCB', '1023456789', 'HOA MAI', true, v_now)
   on conflict do nothing;
 
   -- Customers (a few regulars buy on credit) and suppliers
   insert into customers (id, shop_id, name, phone, last_updated)
   select md5('c-' || n)::uuid, v_shop, n, ph, v_now
-    from (values ('Cô Ba bán xôi','0903111222'), ('Anh Tư xe ôm','0918222333'), ('Chị Hạnh','0987333444'),
-                 ('Quán cơm Bà Sáu','0909444555'), ('Anh Khoa','0938555666'), ('Chú Bảy','0913666777'),
-                 ('Chị Thu','0977777888'), ('Bác Năm','0906888999')) t(n, ph)
+    from (values ('Spa Ngọc Lan','0903111222'), ('Homestay An Nhiên','0918222333'), ('Chị Hạnh','0987333444'),
+                 ('Chị Lan','0912345678'), ('Anh Khoa','0938555666'), ('Anh Tuấn','0913666777'),
+                 ('Chị Thu','0977777888'), ('Chị Vy','0906888999')) t(n, ph)
   on conflict do nothing;
-  select array_agg(id) into v_customers from customers where shop_id = v_shop and name in ('Cô Ba bán xôi','Quán cơm Bà Sáu','Anh Tư xe ôm');
+  select array_agg(id) into v_customers from customers where shop_id = v_shop and name in ('Spa Ngọc Lan','Chị Lan','Homestay An Nhiên');
 
   insert into suppliers (id, shop_id, name, phone, last_updated)
   select md5('s-' || n)::uuid, v_shop, n, ph, v_now
-    from (values ('NPP Vinamilk Quận 1','02838111222'), ('Đại lý nước giải khát Minh Long','0908123123'),
-                 ('Tổng kho tạp hoá An Khang','0912456456'), ('Công ty Unilever (NPP)','02839888777')) t(n, ph)
+    from (values ('Công ty TNHH Phân phối Bình Minh','02838111222'), ('Xưởng gia dụng Minh Long','0908123123'),
+                 ('Tổng kho An Khang','0912456456'), ('Phụ kiện Thanh Trúc','02839888777')) t(n, ph)
   on conflict do nothing;
 
   -- Cash book: opening balances 75 days ago and recurring expenses (fixed ids, safe to re-run).
   insert into cash_book_openings (shop_id, fund, opened_on, amount, updated_by)
-  values (v_shop, 'cash', (now() at time zone v_tz)::date - 75, 5000000, v_owner),
-         (v_shop, 'bank', (now() at time zone v_tz)::date - 75, 20000000, v_owner)
+  values (v_shop, 'cash', (now() at time zone v_tz)::date - 75, 10000000, v_owner),
+         (v_shop, 'bank', (now() at time zone v_tz)::date - 75, 60000000, v_owner)
   on conflict do nothing;
   insert into cash_book_entries (id, shop_id, kind, fund, amount, category_id, is_accounted,
                                  counterparty, note, timestamp, created_by)
@@ -150,10 +150,10 @@ begin
             + make_interval(days => e.dom - 1, hours => 9)) at time zone v_tz) * 1000)::bigint,
          v_owner
     from generate_series(0, 2) m,
-         (values ('rent', 'bank', 6000000, 'cb000000-0000-0000-0000-000000000004', true, 'Chủ nhà', 'Tiền thuê mặt bằng', 1),
-                 ('power', 'cash', 1350000, 'cb000000-0000-0000-0000-000000000003', true, 'EVN', 'Tiền điện nước', 5),
-                 ('salary', 'bank', 5500000, 'cb000000-0000-0000-0000-000000000002', true, 'Lan', 'Lương thu ngân', 10),
-                 ('goods', 'cash', 4200000, 'cb000000-0000-0000-0000-000000000001', false, 'Tổng kho An Khang', 'Trả tiền nhập hàng', 3)
+         (values ('rent', 'bank', 18000000, 'cb000000-0000-0000-0000-000000000004', true, 'Chủ nhà', 'Tiền thuê mặt bằng', 1),
+                 ('power', 'cash', 2600000, 'cb000000-0000-0000-0000-000000000003', true, 'EVN', 'Tiền điện nước', 5),
+                 ('salary', 'bank', 14000000, 'cb000000-0000-0000-0000-000000000002', true, 'Lan', 'Lương thu ngân', 10),
+                 ('goods', 'cash', 42000000, 'cb000000-0000-0000-0000-000000000001', false, 'Tổng kho An Khang', 'Trả tiền nhập hàng', 3)
          ) e(tag, fund, amount, cat, acc, who, note, dom)
    where (date_trunc('month', (now() at time zone v_tz)) - make_interval(months => m)
           + make_interval(days => e.dom - 1)) <= (now() at time zone v_tz)
@@ -168,6 +168,8 @@ begin
   for v_day in reverse 74..0 loop
     v_n := 38 + floor(random() * 22)::int
            + case when extract(isodow from (now() at time zone v_tz)::date - v_day) in (6, 7) then 14 else 0 end;
+    -- A growing shop: sales climb over the period, a little faster in the last week.
+    v_n := round(v_n * (0.75 + 0.35 * (74 - v_day) / 74.0 + case when v_day < 7 then 0.35 else 0 end));
     if v_day = 0 then
       v_n := greatest(8, (v_n * least(1.0, (extract(hour from now() at time zone v_tz) - 6.5) / 15.0))::int);
     end if;
@@ -197,7 +199,7 @@ begin
       for v_l in 1..v_lines loop
         -- Cheap items sell more often: square the random index toward the low end.
         v_pick := 1 + floor(power(random(), 1.6) * array_length(v_variants, 1))::int;
-        v_qty := case when v_prices[v_pick] < 15000 then 1 + floor(random() * 4)::int else 1 end;
+        v_qty := case when v_prices[v_pick] < 40000 then 1 + floor(random() * 3)::int else 1 end;
         insert into sale_order_items (id, order_id, shop_id, variant_id, product_name, unit_price,
                                       quantity, line_no, unit_name)
         values (md5('i-' || v_no || '-' || v_l)::uuid, v_order, v_shop, v_variants[v_pick],

@@ -75,11 +75,11 @@ Merge PR vào `master` → Actions chạy → **Review deployments → Approve**
 
 ## Ảnh giao diện (`assets/shots/`)
 
-Ảnh là giao diện thật trên dữ liệu demo "Tạp hoá Hoa Mai", **chỉ dựng trên Supabase local**:
+Ảnh là giao diện thật trên dữ liệu demo của cửa hàng "Hoa Mai" (chăm sóc cá nhân, gia dụng, phụ kiện; tên hàng chung, không dùng nhãn hiệu thật), **chỉ dựng trên Supabase local**:
 
 1. `bash tools/demo/seed.sh`: tạo tài khoản `demo-owner@nanopos.local` / `demo-landing-2026` và shop demo, 75 ngày bán hàng (gọi lại an toàn; `DEMO_RESET=1` để sinh lại đơn). Script từ chối chạy nếu API không phải `http://127.0.0.1:54321`.
 2. `bash tools/shots/web.sh`: Nano Admin (chạy `nano-pos-web` ở cổng 3100 với `NEXT_PUBLIC_SUPABASE_*` ép về local, Playwright chụp 1440×900).
-3. `python3 tools/shots/manager.py`: Nano Manager, lấy từ ảnh golden của `nano-pos-manager`.
+3. `python3 tools/shots/manager.py`: Nano Manager, dựng lại test golden của `nano-pos-manager` với hàng của cửa hàng demo; file test chép tạm rồi tự xoá, golden của app không đổi.
 4. `bash tools/shots/pos.sh`: app quầy, dựng bằng `flutter test` (không build, không thiết bị); file test chép tạm vào `nano_pos_flutter/test/` rồi tự xoá.
 5. `node tools/shots/render.mjs tools/shots/og.html assets/og.png 1200 630`: ảnh chia sẻ.
 

@@ -43,16 +43,16 @@ const _iconFont = String.fromEnvironment('MATERIAL_ICONS');
 
 // Same demo catalog as tools/demo/seed.sql (name, unit, price).
 const _products = [
-  ('Mì Hảo Hảo tôm chua cay', 'Gói', 5000.0),
-  ('Coca-Cola lon 320ml', 'Lon', 10000.0),
-  ('Sữa tươi Vinamilk 180ml', 'Hộp', 8000.0),
-  ('Nước suối Lavie 500ml', 'Chai', 6000.0),
-  ('Bánh Oreo 133g', 'Gói', 21000.0),
-  ('Trà xanh Không Độ 455ml', 'Chai', 10000.0),
-  ('Dầu ăn Neptune 1L', 'Chai', 62000.0),
-  ('Nước mắm Nam Ngư 750ml', 'Chai', 42000.0),
-  ('Bột giặt Omo 800g', 'Túi', 49000.0),
-  ('Gạo ST25 túi 5kg', 'Túi', 185000.0),
+  ('Kem chống nắng 50ml', 'Tuýp', 245000.0),
+  ('Sữa rửa mặt 150ml', 'Tuýp', 129000.0),
+  ('Mặt nạ giấy', 'Gói', 19000.0),
+  ('Kem dưỡng tay 30ml', 'Tuýp', 55000.0),
+  ('Khăn tắm cotton', 'Cái', 125000.0),
+  ('Son dưỡng môi', 'Thỏi', 69000.0),
+  ('Bình giữ nhiệt 500ml', 'Cái', 259000.0),
+  ('Nến thơm 180g', 'Hũ', 149000.0),
+  ('Hộp cơm giữ nhiệt', 'Cái', 229000.0),
+  ('Túi tote canvas', 'Cái', 109000.0),
 ];
 
 Future<void> _loadIconFont() async {
@@ -103,7 +103,7 @@ void main() {
         lastUpdated INTEGER NOT NULL DEFAULT 0)''');
       await h.db.insert('shop_bank_accounts', {
         'id': 'bank-1', 'bankCode': 'VCB', 'accountNo': '1023456789',
-        'accountName': 'TAP HOA HOA MAI', 'isDefault': 1,
+        'accountName': 'HOA MAI', 'isDefault': 1,
       });
       // The shared harness leaves BankAccountDao unwired on purpose; this shot needs it,
       // so build the same repository plus that DAO over the harness database.
@@ -138,11 +138,12 @@ void main() {
       }
       if (provider.cartItemCount != 0) throw StateError('checkout left ${provider.cartItemCount} items in the cart');
       // A live order on the counter for the sale-screen shot.
-      provider.addToCart(sellables[0]);
-      provider.addToCart(sellables[0]);
-      provider.addToCart(sellables[1]);
-      provider.addToCart(sellables[2]);
-      provider.addToCart(sellables[4]);
+      // 229.000 + 3 x 19.000 = 286.000, the amount on the landing's VietQR chip.
+      final byName = {for (final p in provider.catalog) p.product.name: Sellable(variant: p.defaultVariant)};
+      provider.addToCart(byName['Hộp cơm giữ nhiệt']!);
+      for (var i = 0; i < 3; i++) {
+        provider.addToCart(byName['Mặt nạ giấy']!);
+      }
     });
 
     var key = GlobalKey();
@@ -169,8 +170,9 @@ void main() {
     if (viewCart.evaluate().isNotEmpty) {
       await tester.tap(viewCart.first);
       await tester.pumpAndSettle();
-      final vietQr = find.text('VIETQR');
-      if (vietQr.evaluate().isNotEmpty) await tester.tap(vietQr.first);
+      final vietQr = find.text('Trực tuyến');
+      if (vietQr.evaluate().isEmpty) throw StateError('online payment button not found');
+      await tester.tap(vietQr.first);
       await _shot(tester, key, 'pos-cart');
     }
 
