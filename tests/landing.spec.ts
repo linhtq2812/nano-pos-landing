@@ -409,7 +409,7 @@ test('guide refund step happens on a cancelled order', async ({ page }) => {
 
 test('guide plan tags match the code gating', async ({ page }) => {
   await page.goto('/guide.html')
-  for (const id of ['nhap-hang', 'so-quy', 'nhap-excel', 'kiem-kho', 'bao-cao-cuoi-ngay']) await expect(page.locator(`#${id} + .tags`)).toContainText('Cơ bản')
+  for (const id of ['nhap-hang', 'so-quy', 'nhap-excel', 'nhap-khach', 'kiem-kho', 'bao-cao-cuoi-ngay']) await expect(page.locator(`#${id} + .tags`)).toContainText('Cơ bản')
   for (const id of ['lai-lo', 'chot-quy']) await expect(page.locator(`#${id} + .tags`)).toContainText('Chuyên nghiệp')
   await expect(page.locator('#tai-khoan-nhan-tien ~ ol').first()).toContainText('gói trả phí')
 })
