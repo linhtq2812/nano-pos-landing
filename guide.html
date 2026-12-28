@@ -138,6 +138,7 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
         <ol>
           <li><a href="#them-san-pham">Thêm sản phẩm</a></li>
           <li><a href="#nhap-excel">Nhập sản phẩm từ Excel</a></li>
+          <li><a href="#nhap-khach">Nhập khách và nợ cũ từ Excel</a></li>
           <li><a href="#nhap-hang">Nhập hàng từ nhà cung cấp</a></li>
           <li><a href="#kiem-kho">Kiểm kho</a></li>
         </ol>
@@ -300,6 +301,19 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; text-align
         <li>Bấm <span class="ui">Nhập … sản phẩm</span>.</li>
       </ol>
       <div class="shots"><figure class="desk"><img src="assets/shots/admin-inventory.webp" alt="Danh sách tồn kho trên Nano Admin" width="1440" height="900" loading="lazy"><figcaption>Tồn kho trên Nano Admin</figcaption></figure></div>
+
+      <h3 id="nhap-khach">Nhập khách và nợ cũ từ Excel</h3>
+      <div class="tags"><span class="tag">Nano Admin</span><span class="tag plan">Gói Cơ bản trở lên</span></div>
+      <ol>
+        <li>Vào <span class="ui">Khách &amp; công nợ › Sổ khách hàng</span>, bấm <span class="ui">Nhập từ Excel</span>, rồi <span class="ui">Tải file mẫu</span>.</li>
+        <li>Ghi vào trang <b>Khách hàng</b> của file, mỗi khách một dòng. Bắt buộc: <b>Tên khách</b>. Không bắt buộc: <b>Số điện thoại</b>, <b>Nợ cũ</b>, <b>Nợ từ ngày</b>, <b>Địa chỉ</b>, <b>Ghi chú</b>. Mỗi file tối đa 2.000 khách.</li>
+        <li><b>Nợ cũ</b> là tổng số tiền khách còn nợ bạn, không cần ghi từng lần mua. <b>Nợ từ ngày</b> là ngày bắt đầu nợ, ghi ngày/tháng/năm; để trống thì tính từ ngày nhập.</li>
+        <li>Kéo file .xlsx vào trang rồi xem trước. So <span class="ui">Tổng nợ trong file</span> với sổ của bạn. Khách có thể đã có trong cửa hàng nằm ở tab <span class="ui">Cần bạn chọn</span>: dòng nào không chọn thì được bỏ qua.</li>
+        <li>Có dòng lỗi thì tải file dòng lỗi (nút <span class="ui">Tải file … dòng lỗi</span>), sửa ngay trong file đó rồi nhập nó. Đừng nhập lại cả file gốc đã sửa.</li>
+        <li>Bấm <span class="ui">Nhập … khách</span> và giữ trang mở đến khi xong.</li>
+      </ol>
+      <div class="box"><p>Lỡ đóng trang hoặc mất mạng giữa chừng: chọn lại <b>đúng file đó, chưa sửa gì</b>. Dòng đã nhập không bị ghi nợ lần nữa.</p></div>
+      <p>Ghi sai nợ cũ: mở khách đó, tab <span class="ui">Sổ nợ</span>, ở dòng <span class="ui">Nợ cũ (nhập từ Excel)</span> bấm <span class="ui">Sửa</span> để mở <span class="ui">Sửa nợ cũ</span>. Chỉ sửa được khi chưa thu tiền và chưa điều chỉnh khoản nợ cũ này. Đã thu hoặc đã điều chỉnh thì dùng <span class="ui">Điều chỉnh nợ</span>.</p>
 
       <h3 id="nhap-hang">Nhập hàng từ nhà cung cấp</h3>
       <div class="tags"><span class="tag">Nano Admin</span><span class="tag">Nano Manager</span><span class="tag plan">Gói Cơ bản trở lên</span></div>
