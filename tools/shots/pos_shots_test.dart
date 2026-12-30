@@ -35,6 +35,7 @@ import 'package:nano_pos_flutter/ui/screens/sale_screen.dart';
 import 'support/app_fonts.dart';
 import 'support/catalog_fixture.dart';
 import 'support/pos_provider_harness.dart';
+import 'support/report_screen_pump.dart';
 import 'support/shop_session_scope.dart';
 import 'support/test_ids.dart';
 
@@ -179,6 +180,7 @@ void main() {
     late Widget report;
     await tester.runAsync(() async => report = await withShopSession(host(const ReportScreen())));
     await tester.pumpWidget(report);
+    await pumpReportLoaded(tester);
     await _shot(tester, key, 'pos-report');
   });
 }
